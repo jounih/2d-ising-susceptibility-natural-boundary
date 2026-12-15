@@ -1,0 +1,445 @@
+% Appendix: a second proof of Lemma lem:finite by the method of Tracy and Widom.
+% Input from main.tex after \appendix. Uses only macros defined in main.tex.
+\section{A second proof of Lemma~\ref{lem:finite}, by the method of Tracy and Widom}
+\label{app:tw}
+
+This appendix proves the boundary regularity asserted in
+Lemma~\ref{lem:finite} without deforming the angular contour. It follows
+the proof that Tracy and Widom gave for even sectors \cite{tw}. Three things
+change. The first variable stays on the unit circle with the constraint
+\(\sum w_j\equiv0\), so the domain is the one used in
+Proposition~\ref{prop:saddle}. The sector is odd. The approach is from inside
+the disk. The conclusion is smoothness up to the circle rather than
+holomorphy across it; this is all that Sections 4 and 5 use. The argument
+treats both upper quadrants at once.
+
+\subsection{Setting and statement}
+
+Throughout, \(n\ge1\) is odd, \(\sigma(s)=s+s^{-1}\), and
+\[
+ \mathbb D_+=\{s:0<|s|<1,\ \Ima s>0\},\qquad
+ \tau(s)=-\Ima\sigma(s)=(|s|^{-1}-|s|)\sin(\arg s)>0\quad(s\in\mathbb D_+).
+\]
+If \(0<|s|<1\) and \(w\) is real, then \(\sigma(s)-\cos w\notin[-1,1]\),
+because \(\sigma(s)\in[-2,2]\) only for \(|s|=1\). Hence
+\(y+y^{-1}=2(\sigma(s)-\cos w)\) has exactly one root \(y(w;s)\) in the open
+unit disk. It is analytic in \((w,s)\), and \(\gamma(w;s)=-\log y(w;s)\) with
+\(\Rea\gamma>0\) is the branch of \eqref{eq:gamma} that is positive at
+physical \(s\). The choice of logarithm is immaterial: every expression
+below is invariant under \(\gamma\mapsto\gamma+2\pi\ii\). Put \(\rho(s)=\max_w|y(w;s)|<1\).
+
+Let \(\mathbb T=\mathbb R/2\pi\Z\),
+\(\mathbb T_0=\{w\in\mathbb T^n:\sum_jw_j\equiv0\}\) with the measure
+\(\dd\mu=\prod_{j<n}\dd w_j/(2\pi)\), and
+\[
+ G_n(w;s)=\prod_{j}\frac1{\sinh\gamma_j}\prod_{i<j}H(w_i,w_j)^2
+ \coth\Big(\frac12\sum_j\gamma_j\Big),\qquad\gamma_j=\gamma(w_j;s).
+\]
+For \(0<|s|<1\) every \(\gamma_j\) has positive real part, so \(G_n\) is smooth
+on \(\mathbb T_0\) and analytic in \(s\). The prefactor \(b\) is analytic on
+the punctured disk, where \(1-s^4\) has a single-valued fourth root. So
+\[
+ X_n(s)=\frac{b(s)}{n!}\int_{\mathbb T_0}G_n(w;s)\dd\mu(w)
+ \qquad(s\in\mathbb D_+)
+\]
+is analytic on \(0<|s|<1\) and agrees with \eqref{eq:constrained} on the
+physical interval. It is therefore the continuation of the physical branch
+to both upper quadrants, and we take it as the definition of \(X_n\) there.
+
+Fix \(\alpha\in(0,\pi)\), \(\alpha\ne\pi/2\), and \(s_0=e^{\ii\alpha}\). Call
+\(\alpha\) \emph{exceptional for \(n\)} if there are complex numbers \(x,y\)
+with
+\begin{equation}
+ x^n=1,\qquad y^n=1\ \text{or}\ y=-1,\qquad
+ \Rea x+\Rea y=2\cos\alpha .                                  \label{eq:exc}
+\end{equation}
+For \(\alpha<\pi/2\) the value \(y=-1\) is impossible, since it would give
+\(\Rea x>1\); then \eqref{eq:exc} is \eqref{eq:nickel}. For each \(n\) only
+finitely many \(\alpha\) are exceptional.
+
+\begin{proposition}\label{prop:tw}
+Let \(n\) be odd and \(s_0=e^{\ii\alpha}\) with \(\alpha\in(0,\pi)\),
+\(\alpha\ne\pi/2\).
+\begin{enumerate}
+\item[(a)] If \(\alpha\) is not exceptional for \(n\), there is an open disk
+\(U\) around \(s_0\) such that every derivative of \(X_n\) is bounded on
+\(U\cap\mathbb D_+\).
+\item[(b)] Suppose every pair \((x,y)\) satisfying \eqref{eq:exc} has
+\(x,y\in\{s_0,s_0^{-1}\}\). Let \(\psi\in C^\infty(\mathbb T_0)\) equal one
+near the two points \(w^\pm=(\pm\alpha,\ldots,\pm\alpha)\). Then there is an
+open disk \(U\) around \(s_0\) such that every derivative of
+\[
+ R_n(s)=X_n(s)-\frac{b(s)}{n!}\int_{\mathbb T_0}\psi(w)\,G_n(w;s)\dd\mu(w)
+\]
+is bounded on \(U\cap\mathbb D_+\).
+\end{enumerate}
+In both cases the function in question, with all its derivatives, extends
+continuously to \(U\cap\{|s|\le1\}\), and its boundary values form a
+\(C^\infty\) function on the arc \(U\cap\{|s|=1\}\).
+\end{proposition}
+
+Here and below \(U\) is taken inside \(\{\Ima s>0\}\), so that
+\(U\cap\mathbb D_+=U\cap\{|s|<1\}\) is convex. The last sentence follows
+from the bounds by \cite[Appendix C]{tw}: on this convex set each derivative
+is Lipschitz, so it extends continuously. Integrating a derivative along the
+arcs \(|s|=\varrho\) and letting \(\varrho\to1\) under uniform convergence
+shows that on the boundary arc the extensions are the derivatives of one
+another.
+
+\begin{lemma}[Lemma~\ref{lem:finite}, in the form that is used]\label{lem:finite-tw}
+Let \(\zeta=e^{\ii\alpha}\) be a primitive root of unity of prime order
+\(p\ge5\) with \(\Ima\zeta>0\).
+\begin{enumerate}
+\item[(i)] For every odd \(n<p\), all derivatives of \(X_n\) are bounded on
+\(U\cap\mathbb D_+\) for a disk \(U\) around \(\zeta\).
+\item[(ii)] For \(n=p\) and every \(\psi\in C^\infty(\mathbb T_0)\) equal to one
+near \(w^\pm=(\pm\alpha,\ldots,\pm\alpha)\),
+\[
+ X_p(s)=\frac{b(s)}{p!}\int_{\mathbb T_0}\psi\,G_p\dd\mu+R_p(s),
+\]
+where all derivatives of \(R_p\) are bounded on \(U\cap\mathbb D_+\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:finite-tw} from Proposition~\ref{prop:tw}]
+Write \(\alpha=2\pi j/p\). Let \(x,y\) satisfy \eqref{eq:exc}.
+
+Let \(n<p\). Then \(2\cos\alpha=\Rea x+\Rea y\) lies in
+\(\Q(e^{2\pi\ii/p})\cap\Q(e^{\pi\ii/n})=\Q\), because \(\gcd(p,2n)=1\). But
+\(2\cos(2\pi j/p)\) has degree \((p-1)/2\ge2\) over \(\Q\). So \(\alpha\) is
+not exceptional for \(n\), and part (a) applies.
+
+Let \(n=p\). If \(y=-1\), then \(4\cos(2\pi j/p)+2=x+x^{-1}\) with \(x^p=1\).
+The automorphism of \(\Q(e^{2\pi\ii/p})\) sending \(e^{2\pi\ii j/p}\) to
+\(e^{2\pi\ii/p}\) turns this into \(4\cos(2\pi/p)+2=2\cos(2\pi a/p)\le2\) for
+some integer \(a\), which is false for \(p\ge5\). If \(y^p=1\), write
+\(x=e^{2\pi\ii a/p}\), \(y=e^{2\pi\ii b/p}\). The argument in the proof of
+Lemma~\ref{lem:finite} gives \(\{a,-a,b,-b\}=\{j,j,-j,-j\}\) modulo \(p\), so
+\(x,y\in\{\zeta,\zeta^{-1}\}\). Part (b) applies.
+\end{proof}
+
+Proposition~\ref{prop:saddle} is unaffected by the smooth cutoff. Choose
+\(\psi\) supported in the two saddle balls. In its proof the cutoff is one
+more bounded factor in the numerator. It equals one near the saddle, so
+after the scaling \(r=\sqrt\epsilon\,y\) it tends to one pointwise, and the
+dominated-convergence limit is the same. Hence
+\(\epsilon\,\partial_\epsilon^{h+1}X_p((1-\epsilon)\zeta)\to h!\,A_p\) with
+\(\partial_\epsilon^{h+1}R_p\) bounded, as Section 4 requires. Part (a) also
+gives the arcs with continuous boundary jets used there: for the finitely
+many sectors below a given \(m\), avoid the finitely many exceptional
+angles.
+
+At a root of unity \(\zeta\ne\pm1,\pm\ii\) of any order \(m_0\), the
+arithmetic of Section 5 gives the same dichotomy for every odd \(n\). If
+\(x^n=y^n=1\), reduction at a prime above \(2\) gives \(x=y^{\pm1}\) and
+\(\zeta=x^{\pm1}\). If \(y=-1\), the same reduction gives \(x^2\equiv1\),
+hence \(x=1\) and \(\zeta=\pm\ii\), which is excluded. So part (a) applies
+when \(m_0\nmid n\) and part (b) applies when \(m_0\mid n\).
+
+\subsection{A representation that is rational in the second variable}
+
+For \(w\in\mathbb T_0\) and \(y=(y_1,\ldots,y_n)\) in the open unit polydisk
+put \(Y=\prod_jy_j\) and
+\[
+ \Phi(w,y)=\frac{1+Y}{1-Y}\prod_{i<j}
+ \frac{4\sin^2((w_i-w_j)/2)\,y_iy_j}{(1-y_iy_j)^2},\qquad
+ D(w_j,y_j;s)=\sigma(s)-\cos w_j-\frac{y_j+y_j^{-1}}2 .
+\]
+
+\begin{lemma}\label{lem:rep}
+Let \(0<|s|<1\) and \(\rho(s)<r<1\). Then for every \(w\in\mathbb T_0\),
+\[
+ G_n(w;s)=\int_{\mathbb T^n}J(w,\eta;s,r)\prod_j\frac{\dd\eta_j}{2\pi},\qquad
+ J(w,\eta;s,r)=\Phi(w,re^{\ii\eta})\prod_j\frac1{D(w_j,re^{\ii\eta_j};s)} .
+\]
+\end{lemma}
+
+\begin{proof}
+With \(y_j=e^{-\gamma_j}\) one has
+\((1+Y)/(1-Y)=\coth(\frac12\sum_j\gamma_j)\) and
+\(4y_iy_j/(1-y_iy_j)^2=\sinh^{-2}((\gamma_i+\gamma_j)/2)\). So
+\(\Phi(w,e^{-\gamma})=\coth(\frac12\sum\gamma_j)\prod_{i<j}H(w_i,w_j)^2\).
+The function \(\Phi(w,\cdot)\) is analytic on the open unit polydisk. Next,
+\(y\,D(w_j,y;s)=-\frac12(y-y(w_j;s))(y-y(w_j;s)^{-1})\). In the disk
+\(|y|\le r\) the function \(1/(yD)\) has the single pole \(y(w_j;s)\), with
+residue \(1/\sinh\gamma_j\). Apply Cauchy's formula in each variable on
+\(|y_j|=r\) and write \(\dd y_j/(2\pi\ii y_j)=\dd\eta_j/(2\pi)\).
+\end{proof}
+
+Hence, for \(s\in\mathbb D_+\) and \(\rho(s)<r<1\),
+\begin{equation}
+ X_n(s)=\frac{b(s)}{n!}\int_{\mathbb T_0\times\mathbb T^n}
+ J(w,\eta;s,r)\dd\mu(w)\prod_j\frac{\dd\eta_j}{2\pi}.      \label{eq:semitw}
+\end{equation}
+The integrand is smooth on the compact manifold
+\(\mathbb T_0\times\mathbb T^n\), so a smooth partition of unity may be
+inserted. The individual pieces depend on \(r\); their sum does not.
+
+\subsection{The factors that become singular}
+
+Call \((s,r)\) \emph{admissible} if \(s\in\mathbb D_+\), \(\rho(s)<r<1\) and
+\(\frac12(r^{-1}-r)<\tau(s)\). For each \(s\in\mathbb D_+\) all \(r\) close
+enough to one are admissible, and a given \(r\) stays admissible for nearby
+\(s\). Put
+\[
+ u_0=1-r^ne^{\ii\sum_j\eta_j},\qquad
+ u_{jk}=1-r^2e^{\ii(\eta_j+\eta_k)}\ (j<k),\qquad
+ u_j=\ii\,D(w_j,re^{\ii\eta_j};s).
+\]
+Then
+\begin{equation}
+ J=N\cdot u_0^{-1}\prod_{j<k}u_{jk}^{-2}\prod_ju_j^{-1},\qquad
+ N=\ii^n(1+Y)\prod_{i<j}4\sin^2\!\big(\tfrac{w_i-w_j}2\big)r^2e^{\ii(\eta_i+\eta_j)},
+                                                              \label{eq:factors}
+\end{equation}
+with \(Y=r^ne^{\ii\sum\eta_j}\). The function \(N\) is smooth and does not
+depend on \(s\). For admissible \((s,r)\),
+\begin{equation}
+ \Rea u_0\ge1-r^n,\qquad \Rea u_{jk}\ge1-r^2,\qquad
+ \Rea u_j=\tau(s)-\tfrac12(r^{-1}-r)\sin\eta_j>0 .            \label{eq:pos}
+\end{equation}
+The last identity holds because \(\cos w_j\) is real and
+\(\Ima\frac12(re^{\ii\eta}+r^{-1}e^{-\ii\eta})=-\frac12(r^{-1}-r)\sin\eta\).
+Moreover \(u_j=\ii\sigma(s)+{}\)a function of \((w_j,\eta_j,r)\) only.
+
+Fix a point \(P=(w^0,\eta^0)\in\mathbb T_0\times\mathbb T^n\) and write
+\(x_j=e^{\ii w_j^0}\), \(y_j=e^{\ii\eta_j^0}\). The \emph{active set}
+\(\mathcal A(P)\) consists of the index \(0\) if \(\prod_jy_j=1\); the pairs
+\(jk\) with \(y_jy_k=1\); and the indices \(j\) with
+\(\Rea x_j+\Rea y_j=2\cos\alpha\). These are exactly the factors \(u_a\) that
+vanish at \(P\) when \(s=s_0\) and \(r=1\).
+
+Let \(\mathsf H=\{\theta\in\mathbb R^n:\sum_j\theta_j=0\}\), the tangent space
+of \(\mathbb T_0\), with orthogonal projection \(\pi_{\mathsf H}\), and let
+\(e_1,\ldots,e_n\) be the standard basis of \(\mathbb R^n\) and
+\(\mathbf 1=\sum_je_j\). Define vectors in \(\mathsf H\oplus\mathbb R^n\):
+\[
+ V_0=(0;\mathbf 1),\qquad V_{jk}=(0;e_j+e_k),\qquad
+ V_j=-\big(\Ima x_j\,\pi_{\mathsf H}e_j;\ \Ima y_j\,e_j\big).
+\]
+In local coordinates \(w=w^0+\theta\), \(\eta=\eta^0+\varphi\) with
+\((\theta,\varphi)\in\mathsf H\oplus\mathbb R^n\), a direct computation gives
+for each active \(a\)
+\begin{equation}
+ \nabla_{(\theta,\varphi)}u_a=-\ii\,(V_a+E_a),\qquad
+ |E_a|\le C\big(|\theta|+|\varphi|+1-r\big),                  \label{eq:grad}
+\end{equation}
+with \(C\) depending only on \(n\). The error \(E_a\) does not depend on
+\(s\). Call \(P\) \emph{degenerate} if \(0\) lies in the convex hull of
+\(\{V_a:a\in\mathcal A(P)\}\). If \(\mathcal A(P)\) is empty, \(P\) is not
+degenerate.
+
+\begin{lemma}[convex hull]\label{lem:hull}
+If \(P\) is degenerate, there are \(x,y\) on the unit circle with \(x_j=x\)
+and \(y_j=y\) for all \(j\), \(\Ima y\ge0\), and \eqref{eq:exc} holds.
+\end{lemma}
+
+\begin{proof}
+Write \(\alpha_j=\Ima x_j\), \(\beta_j=\Ima y_j\). An active index \(j\) has
+\((\alpha_j,\beta_j)\ne(0,0)\): otherwise \(x_j,y_j\in\{\pm1\}\) and
+\(2\cos\alpha\in\{-2,0,2\}\). Suppose
+\(c_0V_0+\sum c_{jk}V_{jk}+\sum c_jV_j=0\) with nonnegative coefficients, not
+all zero, and with a coefficient zero whenever its index is not active. The
+\(\mathsf H\)-component and the \(j\)-th \(\mathbb R^n\)-component read
+\begin{equation}
+ c_j\alpha_j=\lambda\quad\text{for all }j,\qquad
+ c_0+\sum_{k\ne j}c_{jk}=c_j\beta_j\quad\text{for all }j,     \label{eq:hull}
+\end{equation}
+where \(\lambda=\frac1n\sum_kc_k\alpha_k\).
+
+\emph{No pair appears.} If \(c_{jk}>0\), then \(c_j\beta_j>0\) and
+\(c_k\beta_k>0\), so \(\beta_j,\beta_k>0\). But \(y_jy_k=1\) gives
+\(\beta_j=-\beta_k\).
+
+So \(c_0=c_j\beta_j\) for all \(j\), and some \(c_j\) is positive.
+
+\emph{Case \(c_0>0\).} Then \(\prod y_j=1\), every \(c_j\) is positive, every
+\(\beta_j\) is positive, and \(\alpha_j/\beta_j=\lambda/c_0\) for all \(j\).
+If \(\lambda=0\), every \(x_j\) is \(\pm1\) and
+\(\Rea y_j=2\cos\alpha-x_j\in(-1,1)\). For \(\cos\alpha>0\) this forces
+\(x_j=1\) for all \(j\); then \(\Rea y_j=2\cos\alpha-1\) and \(\beta_j>0\)
+make all \(y_j\) equal, and \(y^n=\prod y_j=1\). For \(\cos\alpha<0\) it
+forces \(x_j=-1\) for all \(j\), so \(\sum_jw_j^0\equiv n\pi\). This is not
+\(0\) modulo \(2\pi\) because \(n\) is odd, contradicting
+\(w^0\in\mathbb T_0\). If \(\lambda\ne0\), all \(\alpha_j\) are nonzero of one
+sign. Consider angles \(\vartheta\in(0,\pi)\) and \(\phi\in(0,\pi)\) with
+\(\cos\vartheta+\cos\phi=2\cos\alpha\). Along this curve
+\(\phi'=-\sin\vartheta/\sin\phi\) and
+\[
+ \frac{\dd}{\dd\vartheta}\log\frac{\sin\vartheta}{\sin\phi}
+ =\frac{2\cos\alpha\,(1-\cos\vartheta\cos\phi)}{\sin\vartheta\,\sin^2\phi},
+\]
+which has the constant sign of \(\cos\alpha\). So the ratio
+\(\sin\vartheta/\sin\phi\) determines the pair \((\vartheta,\phi)\). Applying
+this to \((|w_j^0|,\eta_j^0)\) shows that all \(x_j\) are equal and all
+\(y_j\) are equal. Then \(x^n=1\) because \(w^0\in\mathbb T_0\), and
+\(y^n=\prod y_j=1\).
+
+\emph{Case \(c_0=0\).} Then \(c_j\beta_j=0\) for all \(j\). An index with
+\(c_j>0\) has \(\beta_j=0\), hence \(\alpha_j\ne0\), hence \(\lambda\ne0\).
+Then every \(c_j\) is positive, every \(\beta_j\) vanishes, and all
+\(\alpha_j\) have one sign. So \(y_j=\pm1\) and \(\Rea x_j=2\cos\alpha-y_j\)
+lies in \((-1,1)\). This forces \(y_j=1\) for all \(j\) if \(\cos\alpha>0\),
+and \(y_j=-1\) for all \(j\) if \(\cos\alpha<0\). In either case all
+\(\Rea x_j\) agree, and with the common sign of \(\alpha_j\) all \(x_j\) are
+equal. Again \(x^n=1\) because \(w^0\in\mathbb T_0\).
+\end{proof}
+
+Two remarks. Under the hypothesis of Proposition~\ref{prop:tw}(a) there are
+no degenerate points. Under the hypothesis of (b), a degenerate point has
+\(y\in\{s_0,s_0^{-1}\}\) with \(\Ima y\ge0\), so \(y=s_0\), and \(x=s_0^{\pm1}\):
+the only possible degenerate points are \((w^\pm,(\alpha,\ldots,\alpha))\).
+Second, in \cite{tw} the parity of \(n\) entered only through the
+configuration \(y_j=-1\) for \(\Rea s_0<0\). Here that configuration is the
+alternative \(y=-1\) in \eqref{eq:exc}, which is excluded at roots of unity
+by arithmetic. Its mirror image \(x_j=-1\) is excluded by the constraint,
+because \(n\) is odd.
+
+\subsection{Two auxiliary estimates}
+
+\begin{lemma}[{\cite[Lemma 2]{tw}}]\label{lem:pert}
+Let \(V_1,\ldots,V_N\) be real vectors whose convex hull does not contain
+\(0\). There are \(\varepsilon_0,\delta>0\) such that for all complex vectors
+\(E_a\) with \(|E_a|<\varepsilon_0\) and all \(t\in[0,\infty)^N\),
+\[
+ \Big|\sum_at_a(V_a+E_a)\Big|\ge\delta\sum_at_a .
+\]
+\end{lemma}
+
+\begin{proof}
+The modulus is at least that of the real part, so the \(E_a\) may be taken
+real. If the claim failed, there would be \(E_a^{(m)}\to0\) and
+\(t^{(m)}\) with \(\sum_at^{(m)}_a=1\) and
+\(\sum_at_a^{(m)}(V_a+E_a^{(m)})\to0\). A limit point \(t\) gives
+\(\sum_at_aV_a=0\) with \(\sum_at_a=1\).
+\end{proof}
+
+\begin{lemma}[non-stationary phase]\label{lem:nsp}
+Let \(W\subset\mathbb R^m\) be open and bounded, and let \(g_1,\ldots,g_N\)
+be smooth complex functions on \(W\) with \(\Rea g_a\le0\), with every
+partial derivative of order between \(1\) and \(q+1\) bounded by \(C_0\), and
+with
+\[
+ \Big|\sum_at_a\nabla g_a\Big|\ge\delta\,|t|_1\qquad
+ \text{on }W\text{ for all }t\in[0,\infty)^N,\quad |t|_1=\sum_at_a .
+\]
+Then for every \(f\in C_c^\infty(W)\) and every \(t\ne0\),
+\[
+ \Big|\int_Wf\,e^{\sum_at_ag_a}\Big|\le
+ C\,\|f\|_{C^q}\,|t|_1^{-q},
+\]
+where \(C\) depends only on \(m,q,\delta,C_0\) and the volume of \(W\).
+\end{lemma}
+
+\begin{proof}
+Put \(g=\sum_at_ag_a=|t|_1\hat g\). Then \(\hat g\) is a convex combination
+of the \(g_a\), \(|\nabla\hat g|\ge\delta\), and its derivatives of order
+between \(1\) and \(q+1\) are bounded by \(C_0\). Let
+\(v=\overline{\nabla\hat g}/|\nabla\hat g|^2\). Then
+\(v\cdot\nabla e^g=|t|_1e^g\). Integrating by parts \(q\) times gives
+\(\int fe^g=|t|_1^{-q}\int(\mathcal L^qf)e^g\) with
+\(\mathcal Lf=-\nabla\cdot(fv)\). The derivatives of \(v\) up to order \(q\)
+are bounded in terms of \(\delta\) and \(C_0\), and \(|e^g|\le1\).
+\end{proof}
+
+\subsection{The local bound}
+
+\begin{proposition}\label{prop:local}
+Let \(P\) be a point of \(\mathbb T_0\times\mathbb T^n\) that is not
+degenerate. There are a neighborhood \(W\) of \(P\), an open disk \(U\)
+around \(s_0\) and \(r_1<1\) such that for every
+\(\chi\in C_c^\infty(W)\) and every \(k\ge0\),
+\[
+ \sup\ \Big|\partial_s^k\int\chi\,J(\cdot\,;s,r)\Big|<\infty,
+\]
+the supremum being over admissible \((s,r)\) with \(s\in U\) and \(r>r_1\),
+and the integral over \(\mathbb T_0\times\mathbb T^n\) with the measure in
+\eqref{eq:semitw}.
+\end{proposition}
+
+\begin{proof}
+If \(\mathcal A(P)\) is empty, the integrand and its \(s\)-derivatives are
+bounded near \(P\) for \((s,r)\) near \((s_0,1)\) and there is nothing to
+prove. Otherwise let \(\mathcal A=\mathcal A(P)\), \(N_{\mathcal A}=|\mathcal A|\), and let
+\(m_a\in\{1,2\}\) be the exponent of \(u_a\) in \eqref{eq:factors}. By
+Lemma~\ref{lem:pert} choose \(\varepsilon_0,\delta\) for
+\(\{V_a:a\in\mathcal A\}\). Choose \(W\), in the coordinates
+\((\theta,\varphi)\), and \(r_1\) so that the bound in \eqref{eq:grad} is
+below \(\varepsilon_0\) on \(W\) for \(r_1<r\le1\). Shrinking \(W\) and \(U\)
+and increasing \(r_1\), we may also assume that each inactive factor
+satisfies \(|u_a|\ge\kappa>0\) for
+\((\theta,\varphi)\in W\), \(s\in U\), \(r_1\le r\le1\); this is possible
+because the inactive factors are continuous there and do not vanish at
+\((P;s_0,1)\). Here \(u_j\) is defined for every \(s\in U\), inside the unit
+disk or not. Set
+\[
+ f=\chi\,N\prod_{a\notin\mathcal A}u_a^{-m_a}.
+\]
+Then \(f\) is smooth in \((\theta,\varphi)\), analytic in \(s\in U\), and
+\(\partial_s^lf\) is bounded in every \(C^q\) norm, uniformly in \(s\in U\)
+and \(r\in(r_1,1)\).
+
+Let \((s,r)\) be admissible with \(s\in U\), \(r>r_1\). By \eqref{eq:pos}
+every active \(u_a\) has positive real part on \(W\), bounded below by a
+positive constant that is locally uniform in \(s\). So
+\[
+ u_a^{-m_a}=\frac1{(m_a-1)!}\int_0^\infty t_a^{m_a-1}e^{-t_au_a}\dd t_a ,
+\]
+and by Fubini's theorem
+\[
+ \int\chi J=\int_{[0,\infty)^{N_{\mathcal A}}}
+ \prod_{a\in\mathcal A}\frac{t_a^{m_a-1}}{(m_a-1)!}
+ \Big(\int f\,e^{g}\Big)\dd t,\qquad g=-\sum_{a\in\mathcal A}t_au_a .
+\]
+The only dependence of \(g\) on \(s\) is through the terms
+\(-\ii\sigma(s)t_j\) for the active indices \(j\). So \(\partial_s^k(fe^g)\)
+is a finite sum of terms \(c\,(\partial_s^lf)\,\Pi(t)\,e^g\), where \(c\) is
+a product of derivatives of \(\sigma\) at \(s\) and \(\Pi\) is a monomial in
+the \(t_j\) of degree at most \(k-l\). Differentiation under both integral
+signs is justified by the lower bound on \(\Rea u_a\), which is locally
+uniform in \(s\) for fixed \(r\).
+
+By \eqref{eq:grad}, \(\nabla g=\ii\sum_at_a(V_a+E_a)\), so
+Lemma~\ref{lem:pert} gives \(|\nabla g|\ge\delta|t|_1\) on \(W\). The
+functions \(g_a=-u_a\) have nonpositive real part, and their derivatives in
+\((\theta,\varphi)\) of each order are bounded uniformly in \(r\in(r_1,1)\)
+and independent of \(s\). Lemma~\ref{lem:nsp}, applied in the
+\((2n-1)\)-dimensional coordinates \((\theta,\varphi)\), gives for every
+\(q\)
+\[
+ \Big|\int(\partial_s^lf)\,e^g\Big|\le C_{q,l}\min\big(1,|t|_1^{-q}\big),
+\]
+with \(C_{q,l}\) independent of \(s\) and \(r\). Take
+\(q=N_{\mathcal A}+k+\sum_a(m_a-1)+1\). The integral over \(t\) of
+\(\prod_at_a^{m_a-1}\,\Pi(t)\,\min(1,|t|_1^{-q})\) is finite. This bounds
+\(\partial_s^k\int\chi J\) independently of \(s\) and \(r\).
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:tw}}
+
+(a) By Lemma~\ref{lem:hull} no point of \(\mathbb T_0\times\mathbb T^n\) is
+degenerate. Cover this compact manifold by finitely many neighborhoods
+\(W_i\) from Proposition~\ref{prop:local}, with disks \(U_i\) and radii
+\(r_{1,i}\). Let \(U=\bigcap_iU_i\), shrunk so that \(b\) is analytic and
+bounded with its derivatives on \(U\) (recall \(s_0^4\ne1\)), let
+\(r_1=\max_ir_{1,i}\), and let \(\{\chi_i\}\) be a smooth partition of unity
+subordinate to the cover. Given \(s\in U\cap\mathbb D_+\), pick an
+admissible \(r>r_1\); it remains admissible for \(s'\) near \(s\). By
+\eqref{eq:semitw}, near \(s\),
+\[
+ \frac{n!}{b(s')}X_n(s')=\sum_i\int\chi_i\,J(\cdot\,;s',r),
+\]
+and each term has its \(k\)-th derivative at \(s\) bounded by a constant
+independent of \(s\) and \(r\). Leibniz' rule gives the bound for \(X_n\).
+
+(b) By Lemma~\ref{lem:rep}, for every admissible \(r>r_1\),
+\[
+ \frac{n!}{b(s)}R_n(s)=\int_{\mathbb T_0\times\mathbb T^n}
+ (1-\psi(w))\,J(w,\eta;s,r)\dd\mu(w)\prod_j\frac{\dd\eta_j}{2\pi}.
+\]
+The set \(\operatorname{supp}(1-\psi)\times\mathbb T^n\) is compact and, by
+Lemma~\ref{lem:hull} and the first remark after it, contains no degenerate
+point. Cover it by finitely many \(W_i\) and take a smooth partition of
+unity \(\{\chi_i\}\) on a neighborhood of it. The functions
+\((1-\psi)\chi_i\) lie in \(C_c^\infty(W_i)\), and the argument of (a)
+applies. \qed

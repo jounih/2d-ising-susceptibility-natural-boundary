@@ -1,0 +1,1257 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,xurl}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,topsep=3pt,leftmargin=1.6em}
+\hypersetup{
+  pdftitle={Kramers-Wannier differential independence, hyperbolic nome boundaries, and non-cyclotomic singularities of the 2D Ising susceptibility},
+  pdfauthor={Jouni Helminen}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\D}{\mathbb D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\DeclareMathOperator{\trdeg}{tr.deg}
+\raggedbottom
+\title{Kramers--Wannier differential independence, hyperbolic nome boundaries,
+and non-cyclotomic singularities of the 2D Ising susceptibility}
+\author{Jouni Helminen\\[2pt]\small Independent Researcher\\[-1pt]\small\href{mailto:jouni@helminen.co}{\texttt{jouni@helminen.co}}}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four structural theorems for the zero-field susceptibility of the
+isotropic square-lattice Ising model, extending the high-temperature
+differential-transcendence theorem of the companion paper to the low-temperature
+phase, modular coordinates, non-cyclotomic singularities, and Borel factorial
+division. First, on the common Kramers--Wannier disk \(|s|<1\)
+(\(s=\sinh(2J\beta)=1/\sinh(2J\beta^*)\)), we evaluate the even-particle
+singularities of \(X_-(s)\) and prove via an inward radial \(C^k\)
+bootstrap---using zero continuation outside \(|s|\le 1\)---that \(X_+(s)\) and
+\(X_-(s)\) are jointly differentially algebraically independent over \(\C(s)\).
+Second, under \(m=s^4=\lambda(\tau)=\theta_2(q)^4/\theta_3(q)^4\)
+(\(q=e^{\ii\pi\tau}\)), we prove that \(|s|=1\) pulls back to the hyperbolic
+geodesic semicircle \(|\tau-1|=1\), forcing an interior nome natural boundary
+with exact minimum radius \(|q|_{\min}=e^{-\pi}\approx 0.0432139\) at the four
+lemniscatic CM points \(s=e^{\ii\pi(2j+1)/4}\), and deduce via Kolchin
+elimination that \((X_+(q),X_-(q))\) are jointly differentially transcendental
+over the Ramanujan quasimodular ring \(\C(q,E_2,E_4,E_6)\). Third, we describe
+Nickel's resonance locus via Jordan's totient \(J_2(n)\) and order-\(2\)
+Cohen--Ramanujan sums, classify all primitive off-diagonal cyclotomic collisions
+via the Conway--Jones theorem, and compute to \(60\) digits the golden-ratio
+non-cyclotomic singularity \(s_*=(-1+\ii\sqrt{15})/4\) of sector~\(5\), where
+all four interior saddles cancel \(\sin(\phi_0)^{-25}\sin(\phi_0)^{+25}=1\)
+identically and add constructively. Fourth, we prove that the Borel transforms
+\(\mathcal{B}X_\pm(z)\) are strictly non-D-finite over \(\C(z)\), present
+\(85\)-digit degree-\(\le 3\) jet-rank evidence from \(69\)-term Perk series,
+and exhibit a universal third-order single-ray Hankel identity framing nonlinear
+differential transcendence of \(\mathcal{B}X_\pm\) as an open problem.
+\end{abstract}
+
+\noindent{\small\emph{2020 Mathematics Subject Classification.}
+82B20, 34M15, 30B40, 12H05, 11F03.\par
+\noindent\emph{Keywords.} Two-dimensional Ising model, Kramers--Wannier
+duality, differential transcendence, natural boundary, elliptic nome,
+quasimodular forms, Ramanujan sums, Borel transform.\par}
+
+\section{Introduction and main results}\label{sec:intro}
+
+In the companion paper~\cite{helminen2026}, we proved that the
+high-temperature reduced magnetic susceptibility \(X_+(s)=\chi_+(\beta)/\beta\)
+of the isotropic square-lattice Ising ferromagnet has the unit circle \(|s|=1\)
+in the variable \(s=\sinh(2J\beta)\) as an analytic natural boundary and is
+differentially transcendental over \(\C(s)\), resolving the long-standing
+conjectures of Nickel~\cite{nickel,nickel2}, Boukraa et al.~\cite{boukraa},
+and Guttmann, Jensen, Maillard and Pantone~\cite{gjmp}. That proof relied on
+the odd-particle form-factor expansion of Wu, McCoy, Tracy and
+Barouch~\cite{wmtb} and Orrick, Nickel, Guttmann and Perk~\cite{ongp}, combining
+a uniform fixed-site tail estimate (\cite[Proposition~2]{helminen2026}),
+constrained-torus saddle isolation at odd prime roots of unity
+(\cite[Lemma~3 and Proposition~4]{helminen2026}), and a graded-\(C^r\)-arc
+obstruction (\cite[Lemma~5]{helminen2026}).
+
+The square-lattice Ising model, however, possesses an exact low-temperature
+phase linked to the high-temperature phase by Kramers--Wannier
+duality~\cite{kw1941},
+\begin{equation}\label{eq:kw}
+  \sinh(2J\beta)\sinh(2J\beta^*)=1,
+\end{equation}
+under which the low-temperature dual coordinate \(t:=1/\sinh(2J\beta^*)\in(0,1)\)
+coincides identically with the high-temperature variable \(s=\sinh(2J\beta)\).
+On the common open unit disk \(\D=\{s\in\C:|s|<1\}\), both reduced
+susceptibilities admit convergent \(n\)-particle form-factor expansions~\cite{ongp}:
+\begin{align}
+  X_+(s)&:=\frac{\chi_+(\beta)}{\beta}
+    =b_+(s)\sum_{\substack{n\ge 1\\ n\text{ odd}}}\tilde X_n(s)
+    =\sum_{\substack{n\ge 1\\ n\text{ odd}}}X_n(s),
+    & b_+(s)&:=\frac{(1-s^4)^{1/4}}{s}, \label{eq:Xplus}\\
+  X_-(s)&:=\frac{\chi_-(\beta^*)}{\beta^*}
+    =b_-(s)\sum_{\substack{n\ge 2\\ n\text{ even}}}\tilde X_n(s)
+    =\sum_{\substack{n\ge 2\\ n\text{ even}}}X_n(s),
+    & b_-(s)&:=(1-s^4)^{1/4}, \label{eq:Xminus}
+\end{align}
+where the fourth root is positive on \((0,1)\) and each reduced sector
+\(\tilde X_n(s)=\sum_{(M,N)\in\Z^2}F_n(M,N;s)\) is the \(n\)-fold integral
+\cite[(3.17)--(3.19)]{ongp} recalled in \cite[(1)--(2)]{helminen2026}. Whereas
+Onsager's free energy~\cite{onsager} and Yang's spontaneous
+magnetization~\cite{yang} obey explicit elliptic and algebraic relations across
+Kramers--Wannier duality~\eqref{eq:kw}, the susceptibilities \(\chi_+(\beta)\)
+and \(\chi_-(\beta^*)\) split into complementary odd- and even-particle
+form-factor towers.
+
+In this companion paper we analyze this dual-phase structure across four
+fronts: joint Kramers--Wannier differential independence, modular and
+quasimodular coordinate geometry, Ramanujan-sum and Conway--Jones arithmetic of
+Nickel's boundary locus, and Borel factorial division. All dependencies on the
+companion paper~\cite{helminen2026} and on Tracy--Widom~\cite{tw} are kept
+explicit: our infinite even-tail bounds use the uniform fixed-site contour
+estimate~\cite[Proposition~2]{helminen2026} (which applies verbatim to even
+\(n\) with \(b_+\) replaced by \(b_-\)), and fixed-sector boundary smoothness
+away from Nickel points uses~\cite[Lemma~3]{helminen2026} for odd sectors and
+Tracy--Widom~\cite{tw} (or D-finiteness~\cite{bostan}) for even sectors. Write
+\(I:=\{e^{\ii\theta}:0<\theta<\pi/2\}\) and let primes denote \(\dd/\dd s\).
+
+\begin{theorem}[Low-temperature singularities and joint Kramers--Wannier
+differential independence]\label{thm:kw}
+Let \(X_+(s)\) and \(X_-(s)\) be the reduced high- and low-temperature
+susceptibilities~\eqref{eq:Xplus}--\eqref{eq:Xminus} on \(\D=\{|s|<1\}\).
+\begin{enumerate}
+\item[\textup{(a)}] At every primitive \((2p)\)-th root \(\zeta_{2p}\in I\)
+  (\(p\ge 5\) prime), all lower even sectors \(m<2p\) and all odd sectors of
+  \(X_+\) are holomorphic, while \(X_-\) has a nonzero square-root singularity
+  \(\lim_{\epsilon\downarrow 0}\sqrt{\epsilon}\,\partial_\epsilon^{2p^2-1}
+  X_-((1-\epsilon)\zeta_{2p})=B_{2p}(\zeta_{2p})\ne 0\). In particular,
+  \(X_-(s)\) has \(|s|=1\) as a natural boundary and is differentially
+  transcendental over \(\C(s)\).
+\item[\textup{(b)}] For every \(r_1,r_2\ge 0\), the functions
+  \(X_+,X_+',\dots,X_+^{(r_1)},X_-,X_-',\dots,X_-^{(r_2)}\) are algebraically
+  independent over \(\C(s)\). Thus no algebraic differential equation of any
+  order or degree links \(\chi_+(\beta)\) and \(\chi_-(\beta^*)\) under
+  Kramers--Wannier duality~\eqref{eq:kw}.
+\end{enumerate}
+\end{theorem}
+
+Because both \(X_+\) and \(X_-\) have \(|s|=1\) as a natural boundary,
+Theorem~\ref{thm:kw}(b) is proved via an \emph{inward radial \(C^k\) bootstrap}
+strictly inside \(\D\): at odd primes \(p\ge 5\), \(X_+\) blows up at order
+\((p^2-1)/2\) while Galois disjointness \(\Q(\zeta_m)\cap\Q(\zeta_p)=\Q\) keeps
+\(X_-\) smooth through order \(2p^2-3\) (in fact \(2p^2-2\)), leaving a
+quadratically growing gap \((3p^2-3)/2\).
+
+\begin{theorem}[Hyperbolic geodesic natural boundary and quasimodular
+differential transcendence]\label{thm:modular}
+Let \(m=s^4=\lambda(\tau)=\theta_2(q)^4/\theta_3(q)^4\) with Jacobi nome
+\(q=e^{\ii\pi\tau}\) (\(\tau\in\HH\)).
+\begin{enumerate}
+\item[\textup{(a)}] The open first-quadrant boundary arc \(I\) pulls back to
+  the exact hyperbolic geodesic semicircle
+  \(\Gamma=\{\tau=1+e^{\ii\varphi}:0<\varphi<\pi\}\subset\HH\), with \(|s|<1\)
+  corresponding to \(|\tau-1|>1\) (\(0\le\Rea\tau<2\)). In the nome disk,
+  \(\gamma_{\mathrm{Ising}}=q(\Gamma)\cup\{1\}\) touches \(|q|=1\) only at
+  \(q=1\) and attains its unique global minimum modulus
+  \(|q|_{\min}=e^{-\pi}\approx 0.04321391826\) at \(\tau=1+\ii\)
+  (\(q=-e^{-\pi}\), \(m=-1\), \(j=1728\)), corresponding to the four
+  lemniscatic CM points \(s=e^{\ii\pi(2j+1)/4}\)---over \(23.14\times\) inside
+  the modular boundary \(|q|=1\).
+\item[\textup{(b)}] On any simply connected domain inside
+  \(\{|q|<e^{-\pi}\}\setminus(-\infty,0]\) with the physical branch
+  \(s(q)=\lambda(q)^{1/4}=2q^{1/4}(1+O(q))\), \((X_+(q),X_-(q))\) are jointly
+  differentially algebraically independent with respect to \(\dd/\dd q\) over
+  \(K_{\mathrm{QM}}:=\C(q,E_2(q),E_4(q),E_6(q),E_2(q^2),E_4(q^2),E_6(q^2))\).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Ramanujan-sum anatomy, Conway--Jones classification, and
+\(s_*\)]\label{thm:ramanujan}
+Let \(\mathcal{P}_n:=\{(a,b)\in(\Z/n\Z)^2:\gcd(a,b,n)=1\}\) (\(n\ge 2\)) with
+\(C_{a,b}:=\cos(2\pi a/n)+\cos(2\pi b/n)=2\cos\theta\).
+\begin{enumerate}
+\item[\textup{(a)}] \(|\mathcal{P}_n|=J_2(n)=\sum_{d\mid n}\mu(n/d)\,d^2\),
+  and the Newton power sums
+  \(P_k(n):=\sum_{(a,b)\in\mathcal{P}_n}C_{a,b}^k\) satisfy the order-\(2\)
+  Cohen--Ramanujan--M\"obius identity~\eqref{eq:pk-mobius}.
+\item[\textup{(b)}] Among primitive off-diagonal pairs
+  (\(a\not\equiv\pm b\bmod n\)) with \(\cos\theta\notin\{0,\pm 1\}\), no odd
+  sector hits a root of unity, and across all even sectors \(n\ge 2\) the
+  \emph{only} collisions (up to sign and swap) are
+  \((4,0,1)\mapsto e^{\ii\pi/3}\) (\(q=6\)) and
+  \((4,1,2)\mapsto e^{2\pi\ii/3}\) (\(q=3\)).
+\item[\textup{(c)}] At \(n=5\), \((a,b)=(1,2)\), Ramanujan's sum
+  \(c_5(1)=\mu(5)=-1\) yields the non-cyclotomic golden-ratio boundary point
+  \(s_*=(-1+\ii\sqrt{15})/4\in S^1\) (\(C_*=\tfrac12 c_5(1)=-\tfrac12\),
+  \(w(s_*)=-1\)), which has infinite multiplicative order on \(S^1\). All odd
+  sectors \(n\notin 5\Z_{\mathrm{odd}}\) are holomorphic at \(s_*\),
+  \(X_+-X_5\) extends to \(C^{110}\) on a closed boundary arc containing \(s_*\), and the four interior
+  saddles of sector~\(5\) cancel \(\sin(\phi_0)^{-25}\sin(\phi_0)^{+25}=1\)
+  identically, adding constructively to
+  \(A_5(s_*)=10.6005455129-6.0559513784\,\ii\ne 0\).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Borel factorial division and the single-ray Hankel
+obstruction]\label{thm:borel}
+For \((\mathcal{B}f)(z):=\sum_{n\ge 0}(c_n/n!)z^n\):
+\begin{enumerate}
+\item[\textup{(a)}] Both \(\mathcal{B}X_+(z)\) and \(\mathcal{B}X_-(z)\) are
+  entire of exponential type~\(1\) with minimal closed convex Borel carrier
+  \(\overline{\D}\), and neither is D-finite over \(\C(z)\).
+\item[\textup{(b)}] Every single-ray Hankel asymptotic
+  \(y(z)=Ce^{\alpha z}z^{-\beta}\) (\(C\ne 0\)) identically satisfies the
+  universal third-order nonlinear algebraic differential equation
+  \begin{equation}\label{eq:hankel-trap}
+    z\big(y'''y^2-3y''y'y+2(y')^3\big)+2y\big(y''y-(y')^2\big)=0.
+  \end{equation}
+  Hence single-ray leading asymptotics alone cannot obstruct nonlinear
+  algebraic differential equations for \(\mathcal{B}X_\pm(z)\).
+\end{enumerate}
+\end{theorem}
+
+The discrete and polynomial identities behind
+Theorems~\ref{thm:kw}--\ref{thm:borel} are machine-checked in Lean~4.37, and
+all high-precision amplitudes, Perk series, and jet-rank diagnostics are
+reproduced by the verification engine documented in Section~\ref{sec:formal}.
+
+\section{Low-temperature singularities and joint Kramers--Wannier
+independence}\label{sec:kw}
+
+\subsection{Even-sector singularities and parity complementarity}
+
+Recall from~\eqref{eq:Xplus}--\eqref{eq:Xminus} that on \(\D=\{|s|<1\}\) both
+reduced susceptibilities share the identical \(n\)-particle fixed-site
+integrals \(F_n(M,N;s)\)~\cite[(1)--(2)]{helminen2026}, differing only in the
+parity of \(n\) and in the algebraic prefactor \(b_+(s)=(1-s^4)^{1/4}/s\)
+versus \(b_-(s)=(1-s^4)^{1/4}\). Because \(b_-(s)\) is holomorphic and
+nonvanishing on \(\overline{\D}\setminus\{\pm 1,\pm\ii\}\), the uniform
+fixed-site contour deformation and bordered Cauchy--Pfaffian determinant bound
+of~\cite[Proposition~2]{helminen2026} hold verbatim for even~\(n\): on every
+compact subarc \(K\) of an open quadrant arc, the even tail
+\(\sum_{n\ge m,\,n\text{ even}}X_n\) extends to \(C^k(K)\) whenever
+\(m^2/2>k+2\).
+
+Why do odd and even sectors display different singularity types on \(|s|=1\)?
+On the boundaryless constrained torus
+\(\mathbb{T}^{n-1}=\{w\in[-\pi,\pi]^n:\sum_{j=1}^n w_j\equiv 0\bmod 2\pi\}\),
+summing the fixed-site integral over \(N\in\Z\) produces the identical
+hyperbolic cotangent kernel \(\coth(\tfrac12\sum_{j=1}^n\gamma(w_j;s))\) with
+simple pole \(2/L\) at a stationary configuration where
+\(\sum_{j=1}^n\gamma(w_j;\zeta)\in 2\pi\ii\Z\)~\cite[Section~3]{helminen2026}.
+Near an interior equal-angle saddle \(w_j=w_0\), \(\gamma_j=-\ii\phi_0\)
+(with \(w_0=\pm\alpha\), \(\phi_0=\alpha\) in the diagonal case, where \(a=2n\)
+and \(D=\ii c/u\)) with local hyperplane coordinates \(t_j=w_j-w_0\)
+(\(\sum_{j=1}^n t_j=0\), \(r=\|t\|_2\)), the squared Vandermonde \(\Delta(t)^2=\prod_{i<l}(t_i-t_l)^2\) is homogeneous of
+degree \(n(n-1)\), and the spherical measure in \(\R^{n-1}\) contributes
+\(r^{n-2}\dd r\). The local radial integral therefore takes the form
+\begin{equation}\label{eq:radial-model}
+  \int_0^\lambda\frac{r^{n^2-2}}{a\epsilon+D r^2}\dd r,
+\end{equation}
+where \(a=2n\sin\alpha/\sin\phi_0>0\) and
+\(D=\ii c(1-\cos w_0\cos\phi_0)/\sin^3\phi_0\in\ii\R\setminus\{0\}\) (with
+\(c=\cos\alpha\)). When \(n\) is \emph{odd}, \(n^2-2=2h+1\) is odd
+(\(h=(n^2-3)/2\in\Z\)), so polynomial division in \(r^2\) yields a logarithmic
+singularity \(\epsilon^h\log\epsilon\) and a first \(\epsilon^{-1}\) pole at
+derivative order \(h+1=(n^2-1)/2\). When \(n\) is \emph{even}, \(n^2-2=2k\) is
+even (\(k=n^2/2-1\in\Z\)), so~\eqref{eq:radial-model} yields an algebraic
+half-integer power \(\epsilon^{k-1/2}\) whose \(k\)-th derivative diverges like
+\(\epsilon^{-1/2}\).
+
+\begin{proposition}[Even-sector isolation and blowup at \(\zeta_{2p}\)]\label{prop:even}
+Let \(p\ge 5\) be an odd prime and let
+\(\zeta_{2p}=e^{\ii\alpha}\in I\) (\(\alpha=\pi j/p\), \(1\le j<p/2\), \(j\)
+odd) be a primitive \((2p)\)-th root of unity.
+\begin{enumerate}
+\item[\textup{(a)}] Every lower even sector \(m<2p\) avoids its Nickel locus at
+  \(\zeta_{2p}\) and extends holomorphically across \(\zeta_{2p}\).
+\item[\textup{(b)}] In sector \(n=2p\), the stationary pole set on the physical
+  sheet (\(\Ima y>0\)) consists strictly of the two interior equal-angle
+  saddles \(w_i=+\alpha\) and \(w_i=-\alpha\) for all \(1\le i\le 2p\).
+\item[\textup{(c)}] Setting \(k=2p^2-1\), \(c=\cos\alpha>0\), and
+  \(u=\sin\alpha>0\), the radial boundary limit in both \(X_{2p}\) and the full
+  low-temperature susceptibility \(X_-\) satisfies
+  \begin{equation}\label{eq:even-amp}
+    \lim_{\epsilon\downarrow 0}\sqrt{\epsilon}\,
+    \frac{\dd^k}{\dd\epsilon^k}X_-((1-\epsilon)\zeta_{2p})
+    =B_{2p}(\zeta_{2p}),
+  \end{equation}
+  where for any even \(n\ge 6\) at an isolated equal-angle root
+  \(\zeta=e^{\ii\alpha}\) (\(k=n^2/2-1\)),
+  \begin{equation}\label{eq:even-closed}
+    B_n(\zeta)
+    =2\,b_-(\zeta)\,\frac{(-1)^k\,n^{k-1}}
+      {2^{(n-1)/2}\pi^{(n-2)/2}\,u^{(n^2+1)/2}\,(\ii c)^{k+1/2}}
+      \prod_{l=1}^{n-1}\frac{l!}{4^l}\ne 0,
+  \end{equation}
+  with the principal branch of \((\ii c)^{k+1/2}\) on \(\C\setminus(-\infty,0]\)
+  (covering both the first and second quadrants).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let \(\eta=e^{2\pi\ii/p}\), so every \((2p)\)-th root of unity has the form
+\(\pm\eta^r\) and \(\zeta_{2p}=-\eta^l\) for some \(l\not\equiv 0\bmod p\). In
+particular \(\Q(\zeta_{2p})=\Q(\eta)\) and
+\([\Q(\cos\alpha):\Q]=(p-1)/2\ge 2\), so \(2\cos\alpha\notin\Q\).
+
+For (a), if an even sector \(m<2p\) satisfied Nickel's equation
+\(2\cos\alpha=\cos(2\pi a/m)+\cos(2\pi b/m)\), then \(2\cos\alpha\) would lie
+in \(\Q(\zeta_m)\cap\Q(\zeta_p)\). Since \(p\) is an odd prime and \(m<2p\) is
+even, \(\gcd(m,p)=1\), hence \(\Q(\zeta_m)\cap\Q(\zeta_p)=\Q\), contradicting
+\(2\cos\alpha\notin\Q\). Thus no stationary pole (interior or endpoint) occurs
+in sector \(m<2p\); the closed-cycle homotopy of~\cite[Lemma~3]{helminen2026}
+yields holomorphy of \(X_m\) across \(\zeta_{2p}\) (and independently~\cite{tw}
+gives \(C^\infty\) smoothness up to the boundary).
+
+For (b), write any \((2p)\)-th roots of unity \(x,y\) as
+\(x=\varepsilon_1\eta^a\), \(y=\varepsilon_2\eta^b\) with
+\(\varepsilon_1,\varepsilon_2\in\{\pm 1\}\). Nickel's equation
+\(2(\zeta_{2p}+\zeta_{2p}^{-1})=x+x^{-1}+y+y^{-1}\) reads
+\[
+  -2(\eta^l+\eta^{-l})
+  -\varepsilon_1(\eta^a+\eta^{-a})
+  -\varepsilon_2(\eta^b+\eta^{-b})=0.
+\]
+The minimal polynomial \(\Phi_p(X)=1+X+\cdots+X^{p-1}\) forces the coefficient
+vector in \(\Z[\Z/p\Z]\) to be a constant multiple \(M\sum_{r=0}^{p-1}\eta^r\).
+Summing all coefficients gives \(-4-2(\varepsilon_1+\varepsilon_2)=pM\). Since
+\(-4-2(\varepsilon_1+\varepsilon_2)\in\{-8,-4,0\}\) and \(p\ge 5\) is an odd
+prime, the only solution is \(M=0\) and \(\varepsilon_1=\varepsilon_2=-1\),
+which forces the multiset equality \(\{a,-a,b,-b\}=\{l,l,-l,-l\}\) in
+\(\Z/p\Z\). Hence \(x,y\in\{\zeta_{2p},\zeta_{2p}^{-1}\}\) (automatically
+excluding band endpoints \(y=\pm 1\) since \(l\not\equiv 0\bmod p\)). Inside
+\(\D\) along \(s=(1-\epsilon)\zeta_{2p}\), the physical root satisfies
+\(\Ima y>0\)~\cite[Lemma~3]{helminen2026}, selecting \(y_0=\zeta_{2p}\) and
+leaving strictly the two equal-angle saddles \(w_i=\pm\alpha\).
+
+For (c), the closed-cycle homotopy of~\cite[Lemma~3]{helminen2026} isolates
+the two saddle balls \(B(w_\pm^*,r_1)\) modulo a holomorphic remainder. In
+either ball, \(L=\sum_{i=1}^{2p}\gamma_i+\ii(2p)\alpha=2n\epsilon+Dr^2+O(\epsilon^2+\epsilon r+r^3)\)
+with \(n=2p\), \(D=\ii c/u\), and the one-body and pair factors contribute
+\(\Delta(t)^2\) times the analytic unit
+\((-\ii u)^{-n}(-2\ii u)^{-n(n-1)}=u^{-n^2}2^{-n(n-1)}\) (since \(4\mid n^2\)
+for even \(n\)). Differentiating \(k=n^2/2-1\) times in \(\epsilon\),
+multiplying by \(\sqrt{\epsilon}\), and rescaling \(r=\sqrt{\epsilon}\,y\)
+applies dominated convergence with the integrable bound
+\(y^{2k}(1+y^2)^{-(k+1)}\) (while terms with denominator power \(\le k\) are
+\(O(1)\) and vanish as \(O(\sqrt{\epsilon})\), and \(O(\epsilon+r)\) numerator
+or phase remainders contribute \(O(\sqrt{\epsilon}\log(1/\epsilon))\to 0\)),
+evaluating the radial integral to
+\[
+  \int_0^\infty\frac{y^{2k}}{(2n+Dy^2)^{k+1}}\dd y
+  =\frac{\sqrt{\pi}\,\Gamma(k+\tfrac12)}{2\,k!\,\sqrt{2n}\,D^{k+1/2}}.
+\]
+Multiplying by the two saddles, the residue \(2\), \((-1)^k k!(2n)^k\), the
+measure factor \(b_-(\zeta)(2\pi)^{1-n}/(n!\sqrt{n})\), the analytic unit,
+and the Mehta--Hermite spherical integral
+\(V_n=(2\pi)^{(n-1)/2}(\prod_{l=1}^n l!)/(2^{k-1/2}\Gamma(k+\tfrac12))\)
+cancels both \(k!\) and \(\Gamma(k+\tfrac12)\) and simplifies directly
+to~\eqref{eq:even-closed}. Finally, for the even tail starting at
+\(m=2p+2\), we have \(m^2/2=2p^2+4p+2>(2p^2-1)+2\), so
+\cite[Proposition~2]{helminen2026} guarantees that
+\(\sum_{n\ge 2p+2,\,n\text{ even}}X_n\) is \(C^{2p^2-1}\) on a compact subarc
+around \(\zeta_{2p}\). Multiplying by \(\sqrt{\epsilon}\) kills the tail
+contribution and yields~\eqref{eq:even-amp}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{First resonant sector and singularity order of \(X_+\) versus \(X_-\)
+at primitive \(q\)-th roots of unity on the open quadrant arcs (excluding the
+axial points \(q=1,2,4\)). At \(q=3\) and \(q=6\), even sector \(n=4\)
+resonates early via the Conway--Jones off-diagonal pairs \((1,2)\) and
+\((0,1)\); at every odd prime \(p\ge 5\), Galois disjointness delays the
+first even resonance to \(n=2p\), creating a \(4\times\) smoothness gap.}\label{tab:parity}
+\small
+\begin{tabular}{@{}rlll@{}}
+\toprule
+Order \(q\) & Angles in Q1/Q2 & First singular sector in \(X_+\) & First singular sector in \(X_-\) \\
+\midrule
+\(3\)  & \(120^\circ\) & \(n=3\), order \(h_3=3\) (\(\log\)) & \(n=4\) [CJ \((1,2)\)], order \(k_4=7\) (\(\epsilon^{-1/2}\)) \\
+\(5\)  & \(72^\circ, 144^\circ\) & \(n=5\), order \(h_5=11\) (\(\log\)) & \(n=10\), order \(k_{10}=49\) (\(X_-\in C^{48}\)) \\
+\(6\)  & \(60^\circ\) & \(C^\infty\) (all odd sectors hol.) & \(n=4\) [CJ \((0,1)\)], order \(k_4=7\) (\(\epsilon^{-1/2}\)) \\
+\(7\)  & \(51.4^\circ, 102.9^\circ, 154.3^\circ\) & \(n=7\), order \(h_7=23\) (\(\log\)) & \(n=14\), order \(k_{14}=97\) (\(X_-\in C^{96}\)) \\
+\(8\)  & \(45^\circ, 135^\circ\) & \(C^\infty\) & \(n=8\), order \(k_8=31\) (\(\epsilon^{-1/2}\)) \\
+\(9\)  & \(40^\circ, 80^\circ, 160^\circ\) & \(n=9\), order \(h_9=39\) (\(\log\)) & \(n=18\), order \(k_{18}=161\) (\(X_-\in C^{160}\)) \\
+\(10\) & \(36^\circ, 108^\circ\) & \(C^\infty\) & \(n=10\), order \(k_{10}=49\) (\(\epsilon^{-1/2}\)) \\
+\(12\) & \(30^\circ, 150^\circ\) & \(C^\infty\) & \(n=12\), order \(k_{12}=71\) (\(\epsilon^{-1/2}\)) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:parity} displays the resulting parity complementarity across low
+cyclotomic orders, including the Conway--Jones collision of even sector \(n=4\)
+at \(q=6\) and \(q=3\) (classified completely in Section~\ref{sec:ramanujan}).
+Table~\ref{tab:even-amp} records verified \(60\)-digit evaluations
+of~\eqref{eq:even-closed} for \(n=4,6,8,10\) across the first and second
+quadrants, cross-checked both against direct numerical radial quadrature and
+against an independent position-space four-diagonal steepest-descent formula
+(agreement to \(<10^{-59}\) relative error), and confirming the exact
+\(Q_1\leftrightarrow Q_2\) conjugation symmetry forced by \(X_n(-t)=X_n(t)\)
+for even \(n\).
+
+\begin{table}[t]
+\centering
+\caption{Verified even-sector blowup coefficients
+\(\lim_{\epsilon\downarrow 0}\sqrt{\epsilon}\,\partial_\epsilon^k
+X_n((1-\epsilon)\zeta)\) (\(k=n^2/2-1\)), computed at \(60\)-digit precision
+and cross-checked between~\eqref{eq:even-closed}, direct numerical radial
+quadrature, and fixed-site position-space asymptotics. For \(n=4\) at
+\(e^{\ii\pi/3}\), the axial pair \((0,1)\) doubles by \(M\leftrightarrow N\)
+axis symmetry between the interior torus saddle \((0,\pi/2)\) and its endpoint
+twin \((\pm\pi/2,0)\).}\label{tab:even-amp}
+\small
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Sector & \(k\) & Leading blowup coefficient \(B_n(\zeta)\) & Pos.\ vs.\ torus rel.\ err. \\
+\midrule
+\(n=4\), \(e^{\ii\pi/3}\) (CJ axial, \(2\times\)) & \(7\)  & \(-134.0533691990-174.7017520550\,\ii\) & (axial twin) \\
+\(n=6\), \(e^{\ii\pi/3}\) (Q1 diag.)              & \(17\) & \((6.0262154360+7.8535168584\,\ii)\times 10^{12}\) & \(1.47\times 10^{-60}\) \\
+\(n=6\), \(e^{2\pi\ii/3}\) (Q2 \(=\overline{\text{Q1}}\)) & \(17\) & \((6.0262154360-7.8535168584\,\ii)\times 10^{12}\) & (Q1 conj.\ err.\ \(0\)) \\
+\(n=8\), \(e^{\ii\pi/4}\) (Q1 diag.)              & \(31\) & \(-4.4364375688\times 10^{28}(1+\ii)\) & \(2.39\times 10^{-60}\) \\
+\(n=8\), \(e^{3\pi\ii/4}\) (Q2 \(=\overline{\text{Q1}}\)) & \(31\) & \(-4.4364375688\times 10^{28}(1-\ii)\) & (Q1 conj.\ err.\ \(0\)) \\
+\(n=10\), \(e^{\ii\pi/5}\) (Q1, \(q=10\))         & \(49\) & \((1.9504005867+1.6657994700\,\ii)\times 10^{55}\) & \(9.69\times 10^{-60}\) \\
+\(n=10\), \(e^{2\pi\ii/5}\) (Q1, \(q=5\))         & \(49\) & \((1.6248641149+2.6515372472\,\ii)\times 10^{65}\) & \(9.96\times 10^{-60}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of Theorem~\ref{thm:kw}: the inward radial \texorpdfstring{\(C^k\)}{Ck} bootstrap}
+
+Because \emph{both} \(X_+\) and \(X_-\) have \(|s|=1\) as a natural boundary,
+one cannot prove joint independence by analytically continuing \(X_+\) across
+\(|s|=1\) using an algebraic differential relation. Instead, we exploit the
+diverging smoothness gap strictly along inward radii inside \(\D\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:kw}]
+\emph{Part (a).} By Proposition~\ref{prop:even}, \(X_-\) has a genuine boundary
+singularity at every primitive \((2p)\)-th root \(\zeta_{2p}\in I\) for every
+odd prime \(p\ge 5\). Such roots are dense in \(I\); using the even-sector
+reflection symmetry \(X_n(-s)=X_n(s)\) and real Taylor coefficients transfers
+density to all four open quadrant arcs, proving that \(|s|=1\) is a natural
+boundary of \(X_-\). Moreover, for every integer \(r\ge 0\), picking \(m\) even
+with \(m^2/2>r+2\) makes \(\sum_{n\ge m,\,n\text{ even}}X_n\) extend to
+\(C^r\) on compact subarcs of \(I\) by~\cite[Proposition~2]{helminen2026},
+while the finitely many lower even sectors \(n<m\) are smooth away from their
+finite Nickel sets by~\cite{tw} (or D-finiteness~\cite{bostan}). Thus \(X_-\)
+satisfies both hypotheses of the graded-\(C^r\)-arc obstruction
+\cite[Lemma~5]{helminen2026}, so \(X_-\) is differentially transcendental over
+\(\C(s)\). Every odd sector is holomorphic at \(\zeta_{2p}\) by
+\cite[Section~5]{helminen2026} (as no even order \(2p\) divides an odd particle
+number).
+
+\emph{Part (b).} Suppose for contradiction that there exists a nonzero
+polynomial \(P\) over \(\C\) in \(s,Y_0,\dots,Y_{r_1},Z_0,\dots,Z_{r_2}\) such
+that
+\begin{equation}\label{eq:joint-ade}
+  P\big(s,X_+(s),\dots,X_+^{(r_1)}(s),X_-(s),\dots,X_-^{(r_2)}(s)\big)=0
+  \qquad(s\in\D).
+\end{equation}
+If no variable \(Y_j\) appears in \(P\), then~\eqref{eq:joint-ade} contradicts
+the single-function differential transcendence of \(X_-\) proved in~(a).
+Hence \(P\) depends nontrivially on the \(Y\)-variables. Among all nonzero
+polynomial relations involving \(X_+\), choose \(P\) of minimal order \(r_1\)
+in \(X_+\), and among those of minimal positive degree in \(Y_{r_1}\) (holding
+some finite order \(r_2\ge 0\) in \(X_-\)). By characteristic zero, minimality
+(and Part~(a) if \(\deg_{Y_{r_1}}P=1\) and \(\partial P/\partial Y_{r_1}\) is
+free of \(Y\)-variables), the evaluated separant
+\[
+  S_+(s):=\frac{\partial P}{\partial Y_{r_1}}
+  \big(s,X_+(s),\dots,X_+^{(r_1)}(s),X_-(s),\dots,X_-^{(r_2)}(s)\big)
+\]
+is holomorphic on \(\D\) and not identically zero.
+
+Choose \(M_0\ge 4\) such that \(M_0^2/2>\max(r_1,r_2)+2\), and let
+\(F_{\mathrm{bad}}\subset I\) be the finite union of Nickel loci of all odd and
+even sectors \(n<M_0\). On any compact subarc of an open component
+\(J\subset I\setminus F_{\mathrm{bad}}\), every sector \(n<M_0\) extends
+smoothly to \(J\) (\cite[Lemma~3]{helminen2026} for odd \(n\), \cite{tw} for
+even \(n\)) and both tails \(n\ge M_0\) extend to \(C^{\max(r_1,r_2)}(J)\)
+by~\cite[Proposition~2]{helminen2026}. Hence \(S_+\) extends continuously to
+\(J\). If \(S_+\) vanished identically on \(J\), Schwarz reflection across \(J\)
+and the identity theorem would force \(S_+\equiv 0\) on \(\D\), a contradiction.
+Shrinking \(J\) therefore gives a nonempty open subarc \(J'\subset J\) and a
+constant \(c_0>0\) such that \(|S_+(\xi)|\ge c_0\) for all \(\xi\in J'\).
+
+Now choose an odd prime \(p\ge\max\big(5,M_0+1,(r_2-r_1)_++2\big)\) large
+enough that \((p^2-1)/2>r_1\) and a primitive \(p\)-th root \(\zeta_p\in J'\)
+exists (by density of prime roots on \(J'\)). Setting \(D:=(r_2-r_1)_+\),
+since \(p\ge D+2\) and \(p\ge 5\) we have the strict inequality
+\begin{equation}\label{eq:bootstrap-ineq}
+  \frac{p^2-1}{2}+(r_2-r_1)\le\frac{p^2-1}{2}+D
+  <2p^2-3<2p^2-2,
+\end{equation}
+with exact gap \(2p^2-2-(p^2-1)/2=(3p^2-3)/2\). Differentiate
+\eqref{eq:joint-ade} \(k:=(p^2-1)/2-r_1\ge 1\) times with respect to \(s\). By
+the iterated Leibniz rule,
+\begin{equation}\label{eq:diff-k}
+  S_+(s)\,X_+^{((p^2-1)/2)}(s)
+  +R_k\big(s,X_+,\dots,X_+^{((p^2-3)/2)},X_-,\dots,X_-^{(r_2+k)}\big)=0,
+\end{equation}
+where \(R_k\) is a polynomial in its arguments. Evaluate~\eqref{eq:diff-k}
+along the inward radius \(s(\epsilon)=(1-\epsilon)\zeta_p\) as
+\(\epsilon\downarrow 0\):
+\begin{enumerate}
+\item Since \(\partial_\epsilon=-\zeta_p\,\partial_s\),
+  \cite[Proposition~4]{helminen2026} and the odd tail bound at \(m=p+2\) give
+  \[
+    \lim_{\epsilon\downarrow 0}\epsilon\,X_+^{((p^2-1)/2)}((1-\epsilon)\zeta_p)
+    =(-\zeta_p)^{-(p^2-1)/2}\,h_p!\,A_p\ne 0,
+  \]
+  while \(X_+^{(j)}((1-\epsilon)\zeta_p)=O(1)\) for \(j<(p^2-3)/2\) and
+  \(X_+^{((p^2-3)/2)}((1-\epsilon)\zeta_p)=O(\log(1/\epsilon))\).
+\item For \(X_-\), every derivative order appearing in \(R_k\) satisfies
+  \(j\le r_2+k=(p^2-1)/2+(r_2-r_1)\le 2p^2-3\) by~\eqref{eq:bootstrap-ineq}.
+  Every even sector \(m<2p\) satisfies \(\gcd(m,p)=1\); since
+  \([\Q(\cos\arg\zeta_p):\Q]=(p-1)/2\ge 2\), Galois disjointness
+  \(\Q(\zeta_m)\cap\Q(\zeta_p)=\Q\) excludes every Nickel resonance of
+  \(m<2p\) at \(\zeta_p\), so \(X_m\) is \(C^\infty\) up to \(\zeta_p\)
+  by~\cite{tw}. Meanwhile, the even tail starting at \(m=2p\) satisfies
+  \(m^2/2=2p^2>(2p^2-3)+2\), so~\cite[Proposition~2]{helminen2026} directly
+  implies that \(\sum_{n\ge 2p,\,n\text{ even}}X_n\) is \(C^{2p^2-3}\) on a
+  compact subarc containing \(\zeta_p\) (indeed \(X_-\in C^{2p^2-2}\) once
+  the local \(\epsilon^{2p^2-3/2}\) regularity of \(X_{2p}\) is separated).
+  Therefore every \(X_-^{(j)}((1-\epsilon)\zeta_p)\) in \(R_k\) stays \(O(1)\)
+  as \(\epsilon\downarrow 0\).
+\end{enumerate}
+Consequently \(R_k=O((\log(1/\epsilon))^N)\) for some integer \(N\ge 1\).
+Multiplying~\eqref{eq:diff-k} by \(\epsilon\) and taking \(\epsilon\downarrow 0\)
+yields
+\[
+  S_+(\zeta_p)\,(-\zeta_p)^{-(p^2-1)/2}\,h_p!\,A_p=0,
+\]
+contradicting \(|S_+(\zeta_p)|\ge c_0>0\) and \(A_p\ne 0\).
+
+Finally, define the differential extension
+\[
+  \widetilde L:=\C\big(s,\sqrt{1+s^2},\beta(s),\beta^*(s)\big),
+  \qquad
+  \beta(s)=\frac{\operatorname{arsinh}(s)}{2J},\qquad
+  \beta^*(s)=\frac{\operatorname{arsinh}(s^{-1})}{2J}.
+\]
+Because \(\partial_s\beta=(2J\sqrt{1+s^2})^{-1}\in\widetilde L^\times\) and
+\(\partial_s\beta^*=-(2Js\sqrt{1+s^2})^{-1}\in\widetilde L^\times\),
+\(\widetilde L\) is a differential extension of \(F=\C(s)\) with
+\(\trdeg_F(\widetilde L)\le 2\). Since \(\chi_+(\beta)=\beta X_+(s)\) and
+\(\chi_-(\beta^*)=\beta^* X_-(s)\), any nontrivial polynomial differential
+relation over \(\C(\beta,\beta^*)\) (with respect to \(\dd/\dd\beta\) or
+\(\dd/\dd s\)) converts to one over \(\widetilde L\) in \((X_+,X_-)\) with
+respect to \(\partial_s\); applying the Kolchin transcendence-degree count of
+Theorem~\ref{thm:modular}(b) with \(N=2\) gives \(\trdeg_F(E_2)\le 2(M+1)-1\),
+contradicting the joint differential independence of \((X_+,X_-)\) over \(F\).
+\end{proof}
+
+\begin{remark}[Symmetric \(X_-\) bootstrap]\label{rem:sym-boot}
+One may equally run the inward radial bootstrap on an \(X_-\)-active minimal
+relation along \(s=(1-\epsilon)\zeta_{2p}\) (\(p\ge 5\) prime,
+\(2p^2-1>r_2\)): because every odd sector is holomorphic at \(\zeta_{2p}\) and
+the odd tail is \(C^r\) for arbitrarily large \(r\) on shrinking arcs around
+\(\zeta_{2p}\), for each fixed \(p\), every derivative of \(X_+\) through order
+\(r_1+(2p^2-1-r_2)\) remains \(O(1)\) as \(\epsilon\downarrow 0\) while
+\(\sqrt{\epsilon}\,X_-^{(2p^2-1)}((1-\epsilon)\zeta_{2p})\to(-\zeta_{2p})^{-(2p^2-1)}B_{2p}(\zeta_{2p})\ne 0\),
+yielding the same contradiction with no restriction on \(r_1-r_2\).
+\end{remark}
+
+\section{Coordinate geometry, hyperbolic nome boundary, and quasimodular
+transcendence}\label{sec:modular}
+
+\subsection{The Maillard--Boukraa rational variable and finite-sector ODEs}
+
+In the experimental-mathematics literature~\cite{boukraa,bostan}, the
+susceptibility is frequently written in the rational coordinate
+\begin{equation}\label{eq:wmap}
+  w:=\frac{s}{2(1+s^2)}=\frac{1}{2(s+s^{-1})}.
+\end{equation}
+On the unit circle \(s=e^{\ii\theta}\) (\(\theta\not\equiv\pm\pi/2\bmod 2\pi\)),
+we have \(s+s^{-1}=2\cos\theta\), hence \(w=\frac{1}{4\cos\theta}\in\R\) with
+\(|w|\ge\tfrac14\) (and \(4w^2\ge 1\)). Thus the entire unit-circle natural
+boundary \(|s|=1\) collapses under~\eqref{eq:wmap} onto the two real rays
+\((-\infty,-\tfrac14]\cup[\tfrac14,+\infty)\), with the critical point \(s=1\)
+at \(w=\tfrac14\), the axial points \(s=\pm\ii\) at \(w=\infty\), and the
+golden-ratio singularity \(s_*=(-1+\ii\sqrt{15})/4\) of
+Section~\ref{sec:ramanujan} at the integer coordinate \(w=-1\).
+
+In contrast to the full sums \(X_\pm\), every individual \(n\)-particle sector
+\(X_n\) is D-finite~\cite{bostan}. Explicitly, the leading odd sector is
+algebraic, \(X_1(s)=(1-s^4)^{1/4}/(1-s)^2\), obeying the first-order Fuchsian
+ODE
+\[
+  (1-s)(1-s^4)X_1'(s)-\big(2(1-s^4)-s^3(1-s)\big)X_1(s)=0,
+\]
+while the leading low-temperature even sector \(X_2(t)\) admits the exact
+closed form in terms of complete elliptic integrals \(K(m),E(m)\) of parameter
+\(m=t^4\) (where \(\frac{2}{\pi}K(m)={}_2F_1(\tfrac12,\tfrac12;1;m)\) and
+\(\frac{2}{\pi}E(m)={}_2F_1(-\tfrac12,\tfrac12;1;m)\)):
+\begin{equation}\label{eq:X2-closed}
+  X_2(t)=\frac{(1-t^4)^{1/4}}{6(1-t^2)^2(1+t^2)}
+  \left[(1+t^4)\frac{2}{\pi}E(t^4)-(1-t^4)\frac{2}{\pi}K(t^4)\right].
+\end{equation}
+Using the Legendre Picard--Fuchs relations
+\(K'=(E-(1-m)K)/(2m(1-m))\) and \(E'=(E-K)/(2m)\), direct symbolic
+differentiation verifies that~\eqref{eq:X2-closed} satisfies the minimal
+second-order Fuchsian ODE
+\begin{equation}\label{eq:X2-ode}
+  t(1-t^4)^2 X_2''(t)
+  +(t^4-1)(3t^4+4t^2+3)X_2'(t)
+  -t(3t^6+8t^2-4)X_2(t)=0.
+\end{equation}
+For the next odd sector \(X_3(x)\) in \(x=s/2\), subtracting \(X_1(x)\) from
+the exact Perk series of Section~\ref{sec:borel} recovers \(X_3(x)\) exactly
+through \(x^{23}\) (since \(X_5\) starts at \(x^{24}\)), where exact \(\Q\)-rank
+diagnostics confirm that \(X_1\) drops rank at order~\(1\) (\(10/12\)), \(X_2\)
+drops rank at order~\(2\) (\(17/18\)), while \(X_3\) stays full rank at
+order~\(2\) (\(12/12\), consistent with its known minimal order~\(7\)
+in~\cite{boukraa}), and the full sums \(X_+,X_-\) remain full rank throughout.
+
+\subsection{Proof of Theorem~\ref{thm:modular}: geodesic wall and quasimodular
+tower}
+
+We now pass to the Ising elliptic modular parameter
+\(m:=s^4=\lambda(\tau)=\theta_2(q)^4/\theta_3(q)^4\), where
+\(\tau\in\HH=\{\Ima\tau>0\}\) and \(q=e^{\ii\pi\tau}\) is the Jacobi elliptic
+nome.
+
+\begin{proof}[Proof of Theorem~\ref{thm:modular}]
+\emph{Part (a).} Recall the classical modular transformations of the Legendre
+\(\lambda\)-function under \(T(\tau)=\tau+1\) and \(S(\tau)=-1/\tau\):
+\[
+  \lambda(\tau+1)=\frac{\lambda(\tau)}{\lambda(\tau)-1},\qquad
+  \lambda(-1/\tau)=1-\lambda(\tau).
+\]
+Composing \(STS(\tau)=S(-1/\tau+1)=\tau/(1-\tau)\) therefore gives
+\begin{equation}\label{eq:lambda-inv}
+  \lambda\!\left(\frac{\tau}{1-\tau}\right)
+  =1-\frac{1-\lambda(\tau)}{-\lambda(\tau)}
+  =\frac{1}{\lambda(\tau)}.
+\end{equation}
+Now let \(\tau=1+e^{\ii\varphi}\in\Gamma\) (\(0<\varphi<\pi\)). Direct algebra
+gives
+\[
+  \frac{\tau}{1-\tau}=\frac{1+e^{\ii\varphi}}{-e^{\ii\varphi}}
+  =-1-e^{-\ii\varphi}=-\bar\tau.
+\]
+Because the \(q\)-expansion
+\(\lambda(q)=16q\prod_{n=1}^\infty((1+q^{2n})/(1+q^{2n-1}))^8\) has real
+coefficients and \(q(-\bar\tau)=e^{\ii\pi(-\bar\tau)}=\overline{q(\tau)}\),
+we obtain \(\overline{\lambda(\tau)}=\lambda(-\bar\tau)\). Combining this
+with~\eqref{eq:lambda-inv} on \(\Gamma\) yields
+\[
+  \overline{\lambda(\tau)}
+  =\lambda(-\bar\tau)
+  =\lambda\!\left(\frac{\tau}{1-\tau}\right)
+  =\frac{1}{\lambda(\tau)},
+\]
+hence \(|\lambda(\tau)|=1\) identically on \(\Gamma\).
+
+As \(\varphi\) decreases from \(\pi\) to \(0\), \(\tau=1+e^{\ii\varphi}\) moves
+from \(0\) to \(2\) along the hyperbolic geodesic semicircle \(|\tau-1|=1\); at
+both endpoints \(\lambda(\tau)\to 1\), while at \(\varphi=2\pi/3\), \(\pi/2\),
+\(\pi/3\) one has
+\begin{align*}
+  \tau&=e^{\ii\pi/3}\quad(q=\ii e^{-\pi\sqrt{3}/2},\;j=0)
+    &&\longmapsto\lambda(\tau)=e^{\ii\pi/3}\quad(s=e^{\ii\pi/12}),\\
+  \tau&=1+\ii\quad(q=-e^{-\pi},\;j=1728)
+    &&\longmapsto\lambda(\tau)=-1\quad(s=e^{\ii\pi/4}),\\
+  \tau&=1+e^{\ii\pi/3}\quad(q=-\ii e^{-\pi\sqrt{3}/2},\;j=0)
+    &&\longmapsto\lambda(\tau)=e^{-\ii\pi/3}\quad(s=e^{5\pi\ii/12}).
+\end{align*}
+Since \(\lambda\) is univalent on the fundamental domain of \(\Gamma(2)\) and
+maps the imaginary axis \(\ii\R_{>0}\) onto \((0,1)\) with
+\(\lambda(\ii y)\sim 16e^{-\pi y}\to 0\) as \(y\to+\infty\), the geodesic
+\(\Gamma\) maps bijectively onto \(S^1\setminus\{1\}\) (the image of the open
+first-quadrant arc \(I\) under \(s\mapsto s^4\)), and the region
+\(|\tau-1|>1\) in \(0\le\Rea\tau<2\) maps to the physical interior
+\(0<|s|<1\). Along \(\Gamma\), the nome modulus is
+\[
+  |q(\tau)|=e^{-\pi\Ima\tau}=e^{-\pi\sin\varphi}\qquad(0<\varphi<\pi),
+\]
+which tends to \(1\) at \(\varphi\to 0^+,\pi^-\) (both approaching \(q=+1\))
+and attains its unique global minimum at \(\varphi=\pi/2\), namely
+\(|q|_{\min}=e^{-\pi}\approx 0.04321391826\) at \(q=-e^{-\pi}\), corresponding
+to the four lemniscatic CM points \(s=e^{\ii\pi(2j+1)/4}\) (\(m=s^4=-1\)).
+
+\emph{Part (b).} Fix the physical branch \(s(q)=\lambda(q)^{1/4}=2q^{1/4}(1+O(q))\)
+on a simply connected domain \(U\subset\{|q|<e^{-\pi}\}\setminus(-\infty,0]\)
+meeting the positive real interval \((0,e^{-\pi})\). Consider the differential
+field extension \(F:=\C(s)\subset L:=\C(s,q,K/\pi,E/\pi)\) equipped with
+\(\partial_s=\dd/\dd s\), where \(K=K(s^4)\) and \(E=E(s^4)\).
+By the Legendre Picard--Fuchs equations, \(\partial_s K\) and \(\partial_s E\)
+lie in \(\C(s,K,E)\); moreover, the classical Jacobian identity
+\[
+  q\frac{\dd m}{\dd q}=m(1-m)\left(\frac{2K}{\pi}\right)^2
+\]
+gives
+\begin{equation}\label{eq:dsdq}
+  q\frac{\dd s}{\dd q}=\frac{s(1-s^4)}{4}\left(\frac{2K}{\pi}\right)^2\in L^\times,
+  \qquad
+  \partial_s q=\frac{4q}{s(1-s^4)}\left(\frac{\pi}{2K}\right)^2\in L.
+\end{equation}
+Thus \(L\) is closed under both \(\partial_s\) and
+\(\theta_q:=q\,\dd/\dd q=(q\,\dd s/\dd q)\partial_s\), with finite
+transcendence degree
+\[
+  d:=\trdeg_F(L)\le 3.
+\]
+We now verify that \(K_{\mathrm{QM}}\subset L\). On the \(\mathrm{SL}_2(\Z)\)
+nome \(q^2=e^{2\pi\ii\tau}\), the classical Ramanujan--Jacobi
+identities~\cite{ramanujan1916} express \(E_2(q^2),E_4(q^2),E_6(q^2)\)
+rationally in \((m,K/\pi,E/\pi)\):
+\begin{align}
+  E_2(q^2)&=\left(\frac{2K}{\pi}\right)^2\!\left(\frac{3E}{K}+m-2\right),
+  \qquad
+  E_4(q^2)=\left(\frac{2K}{\pi}\right)^4(1-m+m^2), \label{eq:rj-24}\\
+  E_6(q^2)&=\left(\frac{2K}{\pi}\right)^6\frac{(1+m)(1-2m)(2-m)}{2}.
+  \label{eq:rj-6}
+\end{align}
+To include \(E_2(q),E_4(q),E_6(q)\) at the Jacobi nome \(q\) itself, apply the
+quadratic Landen transformation \(m_1:=4s^2/(1+s^2)^2\in\C(s)\), whose nome
+satisfies \(q_1^2=q\) and whose complete elliptic integrals are
+\(K(m_1)=(1+s^2)K(m)\) and \(E(m_1)=(2E(m)-(1-s^4)K(m))/(1+s^2)\). Substituting
+\((m_1,K(m_1),E(m_1))\) into~\eqref{eq:rj-24}--\eqref{eq:rj-6} places
+\(E_2(q),E_4(q),E_6(q)\) directly inside \(\C(s,K/\pi,E/\pi)\subset L\). Hence
+\(K_{\mathrm{QM}}\subset L\).
+
+Now suppose \((X_+(q),X_-(q))\) satisfied a nontrivial polynomial differential
+relation over \(K_{\mathrm{QM}}\) with respect to \(\dd/\dd q\). By
+\eqref{eq:dsdq} and \(K_{\mathrm{QM}}\subset L\), this converts into a nonzero
+polynomial differential relation
+\(P(X_+,\dots,X_+^{(r_1)},X_-,\dots,X_-^{(r_2)})=0\) over \(L\) with respect to
+\(\partial_s\). If there exists a nonzero polynomial differential relation over
+\(L\) involving only \(X_-\), swap \(X_+\) and \(X_-\) and choose one of
+minimal order \(r_1\) and minimal positive degree in its top derivative;
+otherwise, no nonzero relation over \(L\) involves \(X_-\) alone, and we choose
+an \(X_+\)-active relation \(P\) of minimal order \(r_1\) in \(X_+\) and
+minimal positive degree in \(X_+^{(r_1)}\). In either case, characteristic zero
+and minimality ensure that the separant
+\(S=\partial P/\partial X_+^{(r_1)}\) is nonzero as a meromorphic germ on
+\(U\). Differentiating \(P=0\) successively \(N\) times with respect to
+\(\partial_s\) expresses \(X_+^{(r_1+k)}\) rationally over
+\(L(X_+,\dots,X_+^{(r_1+k-1)},X_-,\dots,X_-^{(r_2+k)})\) for each
+\(1\le k\le N\), while \(X_+^{(r_1)}\) is algebraic over
+\(L(X_+,\dots,X_+^{(r_1-1)},X_-,\dots,X_-^{(r_2)})\). Setting
+\(M:=\max(r_1,r_2)+N\) and \(E_N:=F(X_+^{(j)},X_-^{(j)}:0\le j\le M)\),
+Kolchin's transcendence-degree counting~\cite{kolchin} gives
+\[
+  \trdeg_F(E_N)
+  \le\trdeg_F(L\cdot E_N)
+  =\trdeg_F(L)+\trdeg_L(L\cdot E_N)
+  \le d+2(M+1)-(N+1).
+\]
+Choosing \(N=d\le 3\) yields \(\trdeg_F(E_N)\le 2(M+1)-1\), contradicting
+Theorem~\ref{thm:kw}(b), which asserts \(\trdeg_F(E_N)=2(M+1)\).
+\end{proof}
+
+\begin{remark}
+Because \(L\) also contains the Jacobi theta constants
+\(\theta_2(q),\theta_3(q),\theta_4(q)\) algebraically (via
+\(\theta_3(q)^2=2K/\pi\), \(\theta_2(q)^2=s^2\theta_3(q)^2\),
+\(\theta_4(q)^2=(1-s^4)^{1/2}\theta_3(q)^2\)), Theorem~\ref{thm:modular}(b)
+immediately extends to the full theta-quasimodular differential ring generated
+by \(q,\theta_2,\theta_3,\theta_4,E_2,E_4,E_6\).
+\end{remark}
+
+\section{Ramanujan sums, Conway--Jones classification, and the
+golden-ratio singularity \texorpdfstring{\(s_*\)}{s*}}\label{sec:ramanujan}
+
+\subsection{Jordan totient \texorpdfstring{\(J_2(n)\)}{J2(n)} and Cohen--Ramanujan power sums}
+
+For each \(n\ge 2\), Nickel's resonance locus~\cite{nickel} consists of unit
+circle points \(s=e^{\ii\theta}\) solving
+\[
+  2\cos\theta=C_{a,b}:=\cos\frac{2\pi a}{n}+\cos\frac{2\pi b}{n},
+  \qquad (a,b)\in(\Z/n\Z)^2.
+\]
+A pair \((a,b)\) with \(g=\gcd(a,b,n)>1\) already occurs in the lower sector
+\(n/g\) (of the same parity when \(g\) is odd, or in the dual sector when
+\(g\) is even). The genuinely new \(n\)-particle pairs form the primitive set
+\(\mathcal{P}_n=\{(a,b)\in(\Z/n\Z)^2:\gcd(a,b,n)=1\}\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:ramanujan}(a)]
+By M\"obius inversion on \(\gcd(a,b,n)=1\), for any function
+\(f:(\Z/n\Z)^2\to\C\) depending only on \((a/n,b/n)\bmod\Z^2\),
+\[
+  \sum_{(a,b)\in\mathcal{P}_n}f\!\left(\frac{a}{n},\frac{b}{n}\right)
+  =\sum_{d\mid n}\mu\!\left(\frac{n}{d}\right)
+   \sum_{a,b=0}^{d-1}f\!\left(\frac{a}{d},\frac{b}{d}\right).
+\]
+Taking \(f\equiv 1\) gives
+\(|\mathcal{P}_n|=\sum_{d\mid n}\mu(n/d)\,d^2=J_2(n)\), starting
+\(1, 3, 8, 12, 24, 24, 48, 48, 72, 72, 120, 96\) for \(n=1,\dots,12\).
+For the \(k\)-th Newton power sum \(P_k(n)=\sum_{(a,b)\in\mathcal{P}_n}C_{a,b}^k\),
+expanding \(C_{a,b}^k\) by the binomial theorem yields
+\begin{equation}\label{eq:pk-mobius}
+  P_k(n)
+  =\sum_{d\mid n}\mu\!\left(\frac{n}{d}\right)
+   \sum_{j=0}^k\binom{k}{j}M_j(d)\,M_{k-j}(d)
+  =\frac{1}{2^k}\sum_{j=0}^k\binom{k}{j}\sum_{r=0}^j\sum_{u=0}^{k-j}
+   \binom{j}{r}\binom{k-j}{u}c_n^{(2)}(2r-j,2u-k+j),
+\end{equation}
+where \(M_j(d):=\sum_{a=0}^{d-1}\cos^j(2\pi a/d)
+=2^{-j}d\sum_{0\le r\le j,\,d\mid(2r-j)}\binom{j}{r}\) and
+\[
+  c_n^{(2)}(u,v)
+  :=\sum_{(a,b)\in\mathcal{P}_n}e^{2\pi\ii(ua+vb)/n}
+  =\sum_{d\mid\gcd(u,v,n)}\mu\!\left(\frac{n}{d}\right)d^2
+\]
+is the order-\(2\) Cohen--Ramanujan sum (generalizing Ramanujan's
+\(c_n(u)=\sum_{d\mid\gcd(u,n)}\mu(n/d)\,d\)~\cite{ramanujan1918} and
+specializing to \(c_n^{(2)}(0,0)=J_2(n)\)).
+\end{proof}
+
+\subsection{Complete Conway--Jones classification of cyclotomic collisions}
+
+When can an off-diagonal pair (\(a\not\equiv\pm b\bmod n\)) in
+\(\mathcal{P}_n\) hit a root of unity \(\zeta=e^{\ii\theta}\) on an open
+quadrant arc (\(\cos\theta\notin\{0,\pm 1\}\))?
+
+\begin{proof}[Proof of Theorem~\ref{thm:ramanujan}(b)]
+For \emph{odd} \(n\), let \(x=e^{2\pi\ii a/n}\) and \(y=e^{2\pi\ii b/n}\).
+As proved in~\cite[Section~5]{helminen2026}, reducing
+\(2(\zeta+\zeta^{-1})=(x+y)(xy+1)/(xy)\) modulo a prime above~\(2\) in the
+common cyclotomic ring forces \(x\equiv y^{\pm 1}\), and injectivity of
+reduction on odd-order roots of unity forces \(x=y^{\pm 1}\) in characteristic
+zero---i.e., \(a\equiv\pm b\bmod n\) (diagonal). Hence zero odd off-diagonal
+cyclotomic collisions exist.
+
+For \emph{even} \(n\), suppose \(\cos\alpha+\cos\beta=2\cos\gamma\) with
+\(\alpha,\beta,\gamma\in[0,\pi]\cap\pi\Q\), \(\alpha\ne\beta\), and
+\(\cos\gamma\notin\{0,\pm 1\}\). By Niven's theorem~\cite{niven}, the only
+rational values of \(\cos(\pi r)\) (\(r\in\Q\)) are \(0,\pm\tfrac12,\pm 1\).
+\begin{itemize}
+\item If one of \(\alpha,\beta\) lies in \(\{0,\pi\}\) (say
+  \(\cos\alpha=\pm 1\)) and the other is \(\pi/2\) (\(\cos\beta=0\)), then
+  \(\cos\gamma=\pm\tfrac12\), giving \(\gamma=\pi/3\) (\(q=6\)) or
+  \(\gamma=2\pi/3\) (\(q=3\)). The primitive solutions are
+  \((n,a,b)=(4,0,1)\) and \((4,1,2)\) (up to sign and swap).
+\item If \(\cos\alpha=\pm 1\) and \(\beta\in(0,\pi)\setminus\{\pi/2\}\), then
+  reducing \(\beta,\gamma\) to \((0,\pi/2)\) gives
+  \(\pm\cos\beta'\pm 2\cos\gamma'=\mp 1\). If \(\beta'=\gamma'\), then
+  \(\cos\beta'\in\{1,\tfrac13\}\), impossible by Niven's theorem. If either cosine is rational
+  (\(\tfrac12\)), the other must equal \(\tfrac14\) or \(\tfrac34\),
+  impossible by Niven's theorem. Otherwise both angles are irrational-cosine
+  angles in \((0,\pi/2)\); by Conway and Jones~\cite[Theorem~7]{cj1976}, the
+  only rational linear combination of two irrational cosines in \((0,\pi/2)\)
+  equaling a nonzero rational is a multiple of
+  \(\cos(\pi/5)-\cos(2\pi/5)=\tfrac12\), whose cosine coefficients have
+  magnitude ratio \(1:1\) rather than \(1:2\).
+\item If \(\cos\beta=0\) and \(\alpha\in(0,\pi)\setminus\{\pi/2\}\), then
+  \(\cos\alpha=2\cos\gamma\) gives a homogeneous two-cosine relation with
+  ratio \(1:2\), excluded by~\cite[Theorem~7]{cj1976} and Niven's theorem.
+\item Finally, suppose \(\alpha,\beta,\gamma\in(0,\pi)\setminus\{\pi/2\}\),
+  with reduced angles \(\alpha',\beta',\gamma'\in(0,\pi/2)\). If
+  \(\alpha'=\beta'\), then \(\alpha\ne\beta\) forces \(\beta=\pi-\alpha\) and
+  \(\cos\gamma=0\) (axial, excluded); if \(\gamma'=\alpha'\), then
+  \(\cos\beta=\cos\alpha\) (diagonal) or \(\cos\beta=-3\cos\alpha\) (ratio
+  \(3:1\), excluded). Thus \(\alpha',\beta',\gamma'\) are three distinct angles
+  in \((0,\pi/2)\) satisfying
+  \(\pm\cos\alpha'\pm\cos\beta'\pm 2\cos\gamma'=0\). If \(\gamma'=\pi/3\)
+  (\(\cos\gamma'=\tfrac12\)), then \(\pm\cos\alpha'\pm\cos\beta'=\pm 1\); the
+  only two-cosine relation~\cite[Theorem~7]{cj1976} is
+  \(\cos(\pi/5)-\cos(2\pi/5)=\tfrac12\ne\pm 1\) (and
+  \(|\cos\alpha'-\cos\beta'|<1\) rules out opposite signs). If
+  \(\alpha'=\pi/3\), then \(\pm\cos\beta'\pm 2\cos\gamma'=\pm\tfrac12\) has
+  ratio \(1:2\), again excluded. If all three angles have irrational cosines,
+  every homogeneous three-cosine relation in~\cite[Theorem~7]{cj1976} is a
+  scalar multiple of \(-\cos\phi+\cos(\pi/3-\phi)+\cos(\pi/3+\phi)=0\), which
+  has coefficient ratios \(1:1:1\), never \(1:1:2\).
+\end{itemize}
+Thus \((4,0,1)\) and \((4,1,2)\) are the unique non-axial primitive
+off-diagonal cyclotomic collisions across all \(n\ge 2\).
+\end{proof}
+
+As an independent check, an exhaustive computer census across all \(n\le 60\)
+confirms strictly these two non-axial collisions. By contrast, cross-sector
+collisions at \emph{non-cyclotomic} angles do occur and organize the boundary
+spectrum cleanly; for \(n\le 12\) (\(C\notin\{0,\pm 2\}\)), the complete list
+of primitive cross-sector collisions is:
+\begin{align*}
+  C=+1\quad(w=+\tfrac12,\;e^{\ii\pi/3}):&\quad (4,0,1),\;(6,1,1),\\
+  C=+\tfrac12\quad(w=+1,\;\tilde s_*=(1+\ii\sqrt{15})/4):&\quad (3,0,1),\;(10,1,3),\;(12,2,3),\\
+  C=-\tfrac12\quad(w=-1,\;s_*=(-1+\ii\sqrt{15})/4):&\quad (5,1,2),\;(6,1,3),\;(12,3,4),\\
+  C=-1\quad(w=-\tfrac12,\;e^{2\pi\ii/3}):&\quad (3,1,1),\;(4,1,2).
+\end{align*}
+
+\subsection{The golden-ratio non-cyclotomic singularity \texorpdfstring{\(s_*\)}{s*} and
+four-saddle constructive addition}
+
+Notice the sharp asymmetry between \(C=+\tfrac12\) and \(C=-\tfrac12\): the
+first-quadrant point \(\tilde s_*=(1+\ii\sqrt{15})/4\) (\(w=+1\)) already
+resonates at \(n=3\) via the endpoint/axial pair \((0,1)\)
+(\(\cos 0+\cos\frac{2\pi}{3}=+\tfrac12\)), whereas the second-quadrant point
+\(s_*=(-1+\ii\sqrt{15})/4\) (\(w=-1\)) avoids \(n=1\) and \(n=3\) completely
+and makes its debut in \(X_+\) at \(n=5\) as the \emph{first strictly interior
+four-saddle non-cyclotomic singularity}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ramanujan}(c)]
+At \(n=5\) and \((a,b)=(1,2)\), the cosines are
+\(\cos(2\pi/5)=(-1+\sqrt{5})/4\) and \(\cos(4\pi/5)=(-1-\sqrt{5})/4\), so
+Ramanujan's sum \(c_5(1)=\mu(5)=-1\) gives
+\[
+  C_*=\cos\frac{2\pi}{5}+\cos\frac{4\pi}{5}=\frac12 c_5(1)=-\frac12,
+  \qquad
+  \cos\frac{2\pi}{5}\cos\frac{4\pi}{5}=-\frac14.
+\]
+Thus \(\cos\alpha_*=C_*/2=-\tfrac14\), \(\sin\alpha_*=\sqrt{15}/4\),
+\(s_*=e^{\ii\alpha_*}=(-1+\ii\sqrt{15})/4\in Q_2\), and
+\(w(s_*)=1/(4\cos\alpha_*)=-1\).
+
+\emph{Infinite multiplicative order on \(S^1\).} The number \(s_*\) satisfies
+the minimal polynomial \(2s_*^2+s_*+2=0\). Setting \(u:=2s_*\) gives the monic
+quadratic \(u^2+u+4=0\), so the integer traces
+\(T_n:=u^n+\bar u^n=2^n(s_*^n+\bar s_*^n)\in\Z\) obey the linear recurrence
+\[
+  T_0=2,\qquad T_1=-1,\qquad T_{n+2}=-T_{n+1}-4T_n.
+\]
+Reducing modulo~\(2\) yields \(T_{n+2}\equiv T_{n+1}\pmod 2\), so by induction
+\(T_n\equiv 1\pmod 2\) is \emph{odd for every \(n\ge 1\)}. If \(s_*^n=1\) for
+some \(n\ge 1\), then \(T_n=2^n(1+1)=2^{n+1}\) would be even, a contradiction.
+Thus \(s_*\) is not a root of unity.
+
+\emph{Isolation in \(X_+\) and \(C^{110}\) remainder.} On the second-quadrant
+arc (\(\cos\alpha_*=-\tfrac14<0\)), the closed-cycle deformation of
+\cite[Lemma~3 and Section~5]{helminen2026} (and \cite[Appendix~A]{helminen2026})
+requires excluding both interior Nickel pairs
+\(\cos(2\pi a/n)+\cos(2\pi b/n)=-\tfrac12\) and the second-quadrant
+band-endpoint obstruction \(y=-1\) (i.e.\ all angles at \(w=\pm d_2\) with
+\(\cos w-1=-\tfrac12\)). For \(y=-1\), this forces \(\cos w=+\tfrac12\), so
+\(w=\pm\pi/3\) and \(\sum_{j=1}^n w_j=\pm n\pi/3\not\equiv 0\pmod{2\pi}\) for
+every odd \(n\) (as \(6\nmid n\)). For an interior odd-sector resonance
+\(\cos(2\pi a/n)+\cos(2\pi b/n)=-\tfrac12\), oddness of \(n\) rules out angles
+\(\pi/3,\pi/2,\pi\) (orders \(6,4,2\)), while \(\cos 0=1\) forces
+\(\cos(2\pi b/n)=-\tfrac32\) (impossible) and \(\cos(2\pi a/n)=-\tfrac12\)
+(order \(3\)) forces \(\cos(2\pi b/n)=0\) (order \(4\), impossible for odd
+\(n\)). Hence both reduced angles \(\alpha',\beta'\) lie in
+\((0,\pi/2)\setminus\{\pi/3\}\); they cannot coincide since
+\(\pm 2\cos\alpha'=-\tfrac12\) gives \(\cos\alpha'=\tfrac14\), impossible by
+Niven's theorem~\cite{niven}. By Conway--Jones~\cite[Theorem~7]{cj1976}, the
+unique rational two-cosine sum equaling \(\pm\tfrac12\) is
+\(\cos(\pi/5)-\cos(2\pi/5)=\tfrac12\), forcing
+\(\{2\pi a/n,2\pi b/n\}\equiv\{\pm 2\pi/5,\pm 4\pi/5\}\bmod 2\pi\) and
+therefore \(5\mid n\). Thus the resonant odd sectors are strictly
+\(n=5,15,25,\dots\): every odd sector \(n\in\{1,3,7,9,11,13\}\) is holomorphic
+at \(s_*\), and the odd tail starting at \(m=15\) satisfies
+\(m^2/2=112.5>110+2\), so \(X_+-X_5\) extends to \(C^{110}\) on a closed
+boundary arc containing \(s_*\) by~\cite[Proposition~2]{helminen2026}. (By
+contrast, \(X_-\) already resonates at \(s_*\) in sector \(n=6\) via the
+band-edge pair \((1,3)\), and again at \(n=10\) and \(n=12\).)
+
+\emph{Exact \(\sin(\phi_0)^{-p^2}\sin(\phi_0)^{+p^2}=1\) cancellation and
+four-saddle amplitude.} In sector \(p=5\) (and more generally for any odd prime
+\(p\) and isolated off-diagonal pair \((a,b)\) with \(1\le a<b<p/2\),
+\(w_0=2\pi a/p\), \(v_0=2\pi b/p\)), the physical-sheet condition \(\Ima y>0\)
+selects strictly four interior equal-angle saddles
+\((w,\phi)\in\{(\pm w_0,v_0),(\pm v_0,w_0)\}\) on \(\mathbb{T}^{p-1}\). At any
+such saddle with \(\sigma:=\sin\phi\), the dispersion expansion yields
+\(a_{\mathrm{coef}}=2pS/\sigma\) (with \(S=\sin\alpha\)),
+\(D_{\mathrm{coef}}=\ii K_{\mathrm{curv}}/\sigma^3\) where the curvature
+\[
+  K_{\mathrm{curv}}:=c\,(1-\cos w_0\cos v_0)
+\]
+is \emph{symmetric in \((w_0,v_0)\)}, and the analytic unit carries
+\((-\ii\sigma)^{-p}(-2\ii\sigma)^{-p(p-1)}\propto\sigma^{-p^2}\). Evaluating
+the Mehta--Hermite radial integral at \(h=(p^2-3)/2\) produces the net power of
+\(\sigma\):
+\[
+  \sigma^{-p^2}\cdot a_{\mathrm{coef}}^{h}\cdot D_{\mathrm{coef}}^{-(h+1)}
+  \propto \sigma^{-p^2}\cdot\sigma^{-h}\cdot\sigma^{3(h+1)}
+  =\sigma^{-p^2+2h+3}=\sigma^0=1.
+\]
+Despite \(\sin(2\pi/5)/\sin(4\pi/5)=(1+\sqrt{5})/2\) being the golden ratio,
+every power of \(\sin\phi\) cancels identically! All four saddles therefore
+yield the exact same complex number and add \(4\times\) constructively to the
+closed-form off-diagonal amplitude
+\begin{equation}\label{eq:offdiag-amp}
+  A_p^{\mathrm{offdiag}}(s)
+  =-4\,b_+(s)\,\frac{(p\ii S)^h}{(2K_{\mathrm{curv}})^{h+1}}\,
+  \frac{\prod_{l=1}^{p-1}(l!/2^l)}{\sqrt{p}\,\pi^{(p-1)/2}\,h!}\ne 0.
+\end{equation}
+At \(p=5\), \((a,b)=(1,2)\), we have \(h=11\),
+\(K_*=-\tfrac14(1+\tfrac14)=-\tfrac{5}{16}\), and~\eqref{eq:offdiag-amp}
+evaluates to
+\[
+  A_5(s_*)=10.60054551292644503380\dots-6.05595137839976534871\dots\,\ii
+\]
+(\(|A_5(s_*)|=12.20844430175962286796\dots\)), verified to \(60\) digits
+against independent numerical quadrature at all four saddles (saddle spread
+\(4.43\times 10^{-62}\), quadrature relative error \(1.56\times 10^{-61}\)).
+\end{proof}
+
+Formula~\eqref{eq:offdiag-amp} applies equally to all higher odd primes; at
+\(p=7\) (\(h=23\)), the three primitive off-diagonal irrational-angle points
+likewise add \(4\times\) constructively with \(60\)-digit verified amplitudes:
+\begin{align*}
+  (7,1,2)\text{ (Q1)}:&\quad A_7=46985.4892572242+25280.7235813567\,\ii,\\
+  (7,1,3)\text{ (Q2)}:&\quad A_7=196203.3580269206-97769.7644035704\,\ii,\\
+  (7,2,3)\text{ (Q2)}:&\quad A_7=(9.2499554458-7.6490415336\,\ii)\times 10^{-5}.
+\end{align*}
+
+\section{Borel factorial division and the single-ray Hankel
+obstruction}\label{sec:borel}
+
+For any holomorphic germ \(f(s)=\sum_{n=0}^\infty c_n s^n\) on \(\D\), its
+Borel transform (factorial division) \((\mathcal{B}f)(z)=\sum_{n=0}^\infty
+(c_n/n!)z^n\) is an entire function of exponential type at most~\(1\) (and
+exact type~\(1\) when the radius of convergence equals~\(1\)), removing the
+finite-radius natural boundary \(|s|=1\) altogether. It is natural to ask
+whether \(\mathcal{B}X_\pm(z)\) can nevertheless become D-finite or
+differentially algebraic over \(\C(z)\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:borel}]
+\emph{Part (a).} Suppose \(H(z)=(\mathcal{B}X_\pm)(z)=\sum_{n=0}^\infty a_n z^n\)
+(\(a_n=c_n/n!\)) were D-finite over \(\C(z)\). By Stanley's equivalence between
+D-finite power series and P-recursive sequences~\cite{stanley}, there exist
+polynomials \(Q_0,\dots,Q_d\in\C[n]\), not all zero, such that
+\(\sum_{i=0}^d Q_i(n)\,a_{n+i}=0\) for all \(n\ge n_0\). Multiplying by
+\((n+d)!\) yields
+\[
+  \sum_{i=0}^d\widetilde Q_i(n)\,c_{n+i}=0,
+  \qquad
+  \widetilde Q_i(n):=Q_i(n)\prod_{l=i+1}^d(n+l)\in\C[n],
+\]
+with \(\widetilde Q_i\) not all zero. Thus \((c_n)\) is P-recursive, hence
+\(X_\pm(s)=\sum_{n=0}^\infty c_n s^n\) is D-finite over \(\C(s)\). Every
+D-finite function, however, has only finitely many singularities in \(\C\),
+contradicting the unit-circle natural boundary of \(X_+\)~\cite{helminen2026}
+and \(X_-\) (Theorem~\ref{thm:kw}(a)). Geometrically, by P\'olya's theorem on
+the conjugate indicator diagram~\cite{polya1929}, the minimal closed convex
+Borel carrier of \(\mathcal{B}X_\pm\) is the closed unit disk \(\overline{\D}\),
+whose boundary \(S^1\) has infinitely many exposed points, whereas every
+D-finite entire function of exponential type has a finite-polygon indicator
+diagram.
+
+\emph{Part (b).} Let \(y(z)=Ce^{\alpha z}z^{-\beta}\) with \(C\ne 0\). Then
+\(y'/y=\alpha-\beta/z\), so \(z\,y'/y=\alpha z-\beta\) is linear in \(z\),
+and consequently
+\[
+  \frac{\dd^2}{\dd z^2}\!\left(z\,\frac{y'}{y}\right)=0
+\]
+identically for every triple \((C,\alpha,\beta)\). Expanding the derivative
+and clearing the denominator \(y^3\) gives precisely~\eqref{eq:hankel-trap}:
+\[
+  z\big(y'''y^2-3y''y'y+2(y')^3\big)+2y\big(y''y-(y')^2\big)=0.\qedhere
+\]
+\end{proof}
+
+\paragraph{First-principles Perk series and \(85\)-digit nonlinear jet-rank
+evidence.}
+To probe nonlinear differential relations for \(\mathcal{B}X_\pm(z)\) beyond
+D-finiteness (writing \(\chi_+(s),\chi_+(v),\chi_-(v_J)\) below and in
+Table~\ref{tab:borel} for the reduced susceptibilities \(X_\pm\) expressed in
+the standard series variables \(s,v,v_J\)), we implemented a self-contained
+halved-degree (\(u=s^2\)) one-shot unpivoted LU solver for
+Perk's~\cite{perk1980} and ONGP's~\cite{ongp} quadratic difference equations,
+generating \(69\) exact coefficients (\(D=68\)) of both
+\(\chi_+(s),\chi_+(v)\) (\(v=\tanh(J\beta)\), matching OEIS~A002906) and
+\(\chi_-(t),\chi_-(v_J)\) (\(v_J=t^2/4\), matching
+all published leading low-temperature coefficients) in \(2.9\,\mathrm{s}\) on
+CPU. We formed scaled Taylor jet matrices for monomials
+\(z^k\prod_{j=0}^{r}(H^{(j)})^{\alpha_j}\) (\(\sum\alpha_j\le d\),
+\(0\le k\le d_z\)) and measured their numerical rank at \(85\)-digit precision
+via column-pivoted two-pass modified Gram--Schmidt orthogonalization (pivot
+threshold \(10^{-25}\)). Table~\ref{tab:borel} contrasts the full-rank
+behavior of \(\mathcal{B}\chi_+\) and \(\mathcal{B}\chi_-\) with the D-finite
+negative controls \(\mathcal{B}X_1(x)\) and \(\mathcal{B}X_2(v_J)\), whose
+ranks drop sharply with a \(>73\)-order-of-magnitude pivot cliff at
+\(\sim 10^{-86}\).
+
+\begin{table}[t]
+\centering
+\caption{Column-pivoted two-pass MGS jet-rank diagnostics at \(85\)-digit
+precision (threshold \(10^{-25}\)) from \(69\)-term exact Perk series.
+Full-susceptibility Borel transforms attain full rank across every tested
+linear and degree-\(\le 3\) jet space, whereas the D-finite finite-sector
+controls \(\mathcal{B}X_1\) and \(\mathcal{B}X_2\) drop rank with a
+\(>73\)-order-of-magnitude pivot cliff.}\label{tab:borel}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Series & Jet space \((d,r,d_z)\) & Verified rank & Min.\ nonzero pivot & Max.\ dropped pivot \\
+\midrule
+\(\mathcal{B}\chi_+(s)\)              & \((3,2,2)\) & \(60/60\) (full) & \(3.90\times 10^{-17}\) & \(0\) \\
+\(\mathcal{B}\chi_+(v)\)              & \((3,2,2)\) & \(60/60\) (full) & \(3.65\times 10^{-22}\) & \(0\) \\
+\(\mathcal{B}\chi_+(s)\) (linear)     & \((1,5,1)\) & \(14/14\) (full) & \(1.25\times 10^{-5}\)  & \(0\) \\
+\(\mathcal{B}X_1(x)\) (control)       & \((1,5,1)\) & \(12/14\) (drop) & \(8.72\times 10^{-5}\)  & \(1.35\times 10^{-86}\) \\
+\(\mathcal{B}(\chi_-(v_J)/v_J^2)\)    & \((3,2,0)\) & \(20/20\) (full) & \(7.73\times 10^{-10}\) & \(0\) \\
+\(\mathcal{B}\chi_-(v_J)\) (linear)   & \((1,6,2)\) & \(24/24\) (full) & \(7.05\times 10^{-12}\) & \(0\) \\
+\(\mathcal{B}X_2(v_J)\) (control)     & \((1,6,2)\) & \(23/24\) (drop) & \(4.41\times 10^{-14}\) & \(5.41\times 10^{-87}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Despite this strong degree-\(\le 3\) evidence, Theorem~\ref{thm:borel}(b)
+exposes a fundamental barrier to extending the proof to all nonlinear degrees:
+along any single ray \(z=\rho\zeta_p\) (\(\rho\to+\infty\)), Hankel's
+contour around the boundary singularity \(s=\zeta_p\) gives the leading
+exponential-algebraic asymptotic
+\((\mathcal{B}X_+)(z)\sim C_p e^{\bar\zeta_p z}z^{-(p^2-1)/2}\), which is
+annihilated identically by~\eqref{eq:hankel-trap} for every prime \(p\). Ruling
+out all nonlinear algebraic differential equations for \(\mathcal{B}X_\pm\)
+therefore cannot rest on single-ray leading asymptotics alone; it requires
+genuine multi-ray Stokes or exponential-sum obstructions across densely many
+directions on \(S^1\).
+
+\begin{problem}[Nonlinear differential transcendence of the Borel
+transforms]\label{prob:borel}
+Prove (or refute) that \(\mathcal{B}X_+(z)\) and \(\mathcal{B}X_-(z)\) are
+differentially transcendental over \(\C(z)\)---and, more strongly, jointly
+differentially algebraically independent over \(\C(z)\).
+\end{problem}
+
+\section{Formal certificates and reproducible verification}\label{sec:formal}
+
+All discrete, arithmetic, and polynomial-identity components of
+Theorems~\ref{thm:kw}--\ref{thm:borel} have been formally verified from scratch
+in Lean~4.37.0 with zero Mathlib dependencies, zero \texttt{sorry}, zero axioms,
+and zero \texttt{native\_decide} in the file
+\path{lean/IsingNickelRamanujanCyclotomic1445.lean}, independently audited by
+\texttt{leanchecker --fresh}. Specifically, the certificate proves:
+\begin{itemize}
+\item \emph{Kramers--Wannier separation and parity}
+  (\path{kw_inward_radial_bootstrap}, \path{kw_bootstrap_gap_exact},
+  \path{even_root_never_divides_odd_sector}): the universal derivative-order
+  bound \((p^2-1)/2+D<2p^2-2\) for all \(p\ge D+2\), the exact gap
+  \(2((2p^2-2)-(p^2-1)/2)=3p^2-3\), and parity non-divisibility
+  \((2m)\nmid(2k+1)\).
+\item \emph{Jordan totient and golden-ratio irrationality}
+  (\path{jordan_J2_values_1_to_8}, \path{jordan_J2_values_9_to_12},
+  \path{golden_ratio_ramanujan_identities}, \path{s_star_not_root_of_unity}):
+  exact \(J_2(n)\) counts for \(n\le 12\), \(\Z[\sqrt{5}]\) verification of
+  \(c_5(1)=-1\) and \(K_*=-5/16\), and the odd-trace proof in
+  \(\Z[\sqrt{-15}]\) that \((4s_*)^n\ne(4^n,0)\) for all \(n\ge 1\).
+\item \emph{Conway--Jones, Maillard--Boukraa, and Hankel trap}
+  (\path{conway_jones_exact_collisions},
+  \path{maillard_boukraa_unit_circle_real_ray},
+  \path{single_ray_hankel_trap_universal}): the exact Conway--Jones collision
+  identities, the universal \(\Z[\ii]\) proof that
+  \(w(S^1)\subset(-\infty,-\tfrac14]\cup[\tfrac14,+\infty)\) with \(w(s_*)=-1\),
+  and the polynomial identity~\eqref{eq:hankel-trap}.
+\end{itemize}
+
+All analytic cross-checks---the \(60\)-digit even-sector amplitudes of
+Table~\ref{tab:even-amp} (torus quadrature vs.\ closed form vs.\ position
+space, errors \(<10^{-59}\)), the geodesic wall identity
+\(|\lambda(1+e^{\ii\varphi})|=1\) (\(3.11\times 10^{-61}\)), the lemniscatic
+and Eisenstein CM values and Ramanujan--Jacobi tower (\(<4\times 10^{-61}\)),
+the symbolic verification of~\eqref{eq:X2-ode}, the \(69\)-term Perk series and
+\(85\)-digit jet ranks of Table~\ref{tab:borel}, the \(n\le 60\) Conway--Jones
+census, and the \(60\)-digit four-saddle amplitudes at \(s_*\) and \(p=7\)---are
+reproduced in under \(15\,\mathrm{s}\) on CPU with zero external downloads by
+the verification script
+\path{analysis/1445_ising_dual_phase_coordinates_borel_ramanujan.py}
+and its regression suite
+\path{tests/test_1445_ising_dual_phase_coordinates_borel_ramanujan.py}.
+
+\paragraph{Acknowledgments.}
+Google Gemini and OpenAI Codex provided substantial assistance with the
+research, calculations and drafting. All mathematical proofs, estimates, and
+numerical verifications were checked in full by the author, who takes sole
+responsibility for the manuscript.
+
+{\small
+\begin{thebibliography}{20}
+\setlength{\itemsep}{2pt}
+\bibitem{bostan}
+A.~Bostan, S.~Boukraa, G.~Christol, S.~Hassani and J.-M. Maillard,
+Ising \(n\)-fold integrals as diagonals of rational functions and
+integrality of series expansions, \emph{J. Phys. A} \textbf{46} (2013),
+185202. \href{https://arxiv.org/abs/1211.6645}{arXiv:1211.6645}.
+\bibitem{boukraa}
+S.~Boukraa, A.~J. Guttmann, S.~Hassani, I.~Jensen, J.-M. Maillard,
+B.~Nickel and N.~Zenine, Experimental mathematics on the magnetic
+susceptibility of the square lattice Ising model,
+\emph{J. Phys. A} \textbf{41} (2008), 455202.
+\href{https://arxiv.org/abs/0808.0763}{arXiv:0808.0763}.
+\bibitem{cj1976}
+J.~H. Conway and A.~J. Jones,
+Trigonometric Diophantine equations (On vanishing sums of roots of unity),
+\emph{Acta Arith.} \textbf{30} (1976), 229--240.
+\bibitem{gjmp}
+A.~J. Guttmann, I.~Jensen, J.-M. Maillard and J.~Pantone,
+Is the full susceptibility of the square-lattice Ising model a
+differentially algebraic function?,
+\emph{J. Phys. A} \textbf{49} (2016), 504002.
+\href{https://arxiv.org/abs/1607.04168}{arXiv:1607.04168}.
+\bibitem{helminen2026}
+J.~Helminen,
+Boundary singularities and differential transcendence of the high-temperature
+square-lattice Ising susceptibility, companion preprint (2026).
+\bibitem{kolchin}
+E.~R. Kolchin,
+\emph{Differential Algebra and Algebraic Groups},
+Academic Press, New York, 1973.
+\bibitem{kw1941}
+H.~A. Kramers and G.~H. Wannier,
+Statistics of the two-dimensional ferromagnet. Part I,
+\emph{Phys. Rev.} \textbf{60} (1941), 252--262.
+\bibitem{nickel}
+B.~Nickel, On the singularity structure of the 2D Ising model
+susceptibility, \emph{J. Phys. A} \textbf{32} (1999), 3889--3906.
+\href{https://doi.org/10.1088/0305-4470/32/21/303}{doi:10.1088/0305-4470/32/21/303}.
+\bibitem{nickel2}
+B.~Nickel, Addendum to \emph{On the singularity structure of the 2D Ising
+model susceptibility}, \emph{J. Phys. A} \textbf{33} (2000), 1693--1711.
+\href{https://doi.org/10.1088/0305-4470/33/8/313}{doi:10.1088/0305-4470/33/8/313}.
+\bibitem{niven}
+I.~Niven,
+\emph{Irrational Numbers},
+Carus Mathematical Monographs, Vol.~11, Mathematical Association of America,
+1956.
+\bibitem{ongp}
+W.~P. Orrick, B.~Nickel, A.~J. Guttmann and J.~H.~H. Perk,
+The susceptibility of the square lattice Ising model: New developments,
+\emph{J. Stat. Phys.} \textbf{102} (2001), 795--841.
+\href{https://arxiv.org/abs/cond-mat/0103074}{arXiv:cond-mat/0103074}.
+\bibitem{onsager}
+L.~Onsager, Crystal statistics. I. A two-dimensional model with an
+order-disorder transition, \emph{Phys. Rev.} \textbf{65} (1944), 117--149.
+\href{https://doi.org/10.1103/PhysRev.65.117}{doi:10.1103/PhysRev.65.117}.
+\bibitem{perk1980}
+J.~H.~H. Perk,
+Quadratic identities for Ising model correlations,
+\emph{Phys. Lett. A} \textbf{79} (1980), 3--5.
+\bibitem{polya1929}
+G.~P\'olya,
+Untersuchungen \"uber L\"ucken und Singularit\"aten von Potenzreihen,
+\emph{Math. Z.} \textbf{29} (1929), 549--640.
+\bibitem{ramanujan1916}
+S.~Ramanujan,
+On certain arithmetical functions,
+\emph{Trans. Cambridge Philos. Soc.} \textbf{22} (1916), 159--184.
+\bibitem{ramanujan1918}
+S.~Ramanujan,
+On certain trigonometrical sums and their applications in the theory of numbers,
+\emph{Trans. Cambridge Philos. Soc.} \textbf{22} (1918), 259--276.
+\bibitem{stanley}
+R.~P. Stanley,
+Differentiably finite power series,
+\emph{European J. Combin.} \textbf{1} (1980), 175--188.
+\bibitem{tw}
+C.~A. Tracy and H.~Widom, On the singularities in the susceptibility
+expansion for the two-dimensional Ising model,
+\emph{J. Stat. Phys.} \textbf{156} (2014), 1125--1135.
+\href{https://arxiv.org/abs/1403.3966}{arXiv:1403.3966}.
+\bibitem{wmtb}
+T.~T. Wu, B.~M. McCoy, C.~A. Tracy and E.~Barouch,
+Spin-spin correlation functions for the two-dimensional Ising model:
+Exact theory in the scaling region,
+\emph{Phys. Rev. B} \textbf{13} (1976), 316--374.
+\href{https://doi.org/10.1103/PhysRevB.13.316}{doi:10.1103/PhysRevB.13.316}.
+\bibitem{yang}
+C.~N. Yang, The spontaneous magnetization of a two-dimensional Ising model,
+\emph{Phys. Rev.} \textbf{85} (1952), 808--816.
+\href{https://doi.org/10.1103/PhysRev.85.808}{doi:10.1103/PhysRev.85.808}.
+\end{thebibliography}
+}
+\end{document}

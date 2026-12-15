@@ -1,0 +1,927 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Boundary singularities and differential transcendence of the high-temperature square-lattice Ising susceptibility},pdfauthor={Jouni Helminen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\raggedbottom
+\title{Boundary singularities and differential transcendence of the
+high-temperature square-lattice Ising susceptibility}
+\author{Jouni Helminen\\[2pt]\small Independent Researcher\\[-1pt]\small\href{mailto:jouni@helminen.co}{\texttt{jouni@helminen.co}}}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the high-temperature susceptibility of the isotropic
+square-lattice Ising model satisfies no algebraic differential equation and
+has the unit circle as a natural boundary. At a primitive root of prime order
+\(p\ge 5\) on the open first-quadrant arc, the \(p\)-particle term has a
+logarithm of order \((p^2-3)/2\). We estimate the higher sectors at fixed
+lattice separation, where a common angular contour localizes all particles at
+one stationary angle; a bordered determinant bound controls the particle sum
+and the squared Vandermonde controls the lattice sum. Together with a
+constrained-torus contour deformation isolating the two physical saddles of
+sector \(p\) and proving holomorphy of all lower odd sectors, these estimates
+establish survival of the logarithms in the full susceptibility. Continuous
+boundary jets on smaller arcs then supply a general graded-\(C^r\) obstruction
+to nonlinear differential equations. We extend the singularity analysis across
+all four open quadrant arcs (including explicit second-quadrant amplitudes at
+orders \(3\) and \(5\)) and show that the radial behavior at a root of unity
+depends strictly on the parity of its order: even orders admit continuous
+derivatives of every fixed order (with every odd sector holomorphic there),
+whereas odd orders have an explicit first divergent derivative.
+\end{abstract}
+
+\noindent{\small\emph{2020 Mathematics Subject Classification.}
+82B20, 34M15, 30B40, 12H05.\par
+\noindent\emph{Keywords.} Two-dimensional Ising model, magnetic susceptibility,
+natural boundary, differential transcendence, form-factor expansion.\par}
+
+\section{Introduction and main theorem}
+
+For more than eighty years the zero-field two-dimensional square-lattice
+Ising model has served as the benchmark laboratory for exact integrability in
+statistical mechanics. Onsager~\cite{onsager} computed the free energy in
+closed elliptic form, and Yang~\cite{yang} established the algebraic formula
+\((1-s^{-4})^{1/8}\) for the spontaneous magnetization. Building on the
+Toeplitz-determinant and form-factor theory of Wu, McCoy, Tracy and
+Barouch~\cite{wmtb}, Orrick, Nickel, Guttmann and Perk~\cite{ongp} expressed
+the reduced magnetic susceptibility as an infinite sum of \(n\)-particle
+integrals, and Bostan, Boukraa, Christol, Hassani and Maillard~\cite{bostan}
+proved that each fixed \(n\)-particle sector \(X_n(s)\) is the diagonal of a
+rational function and therefore satisfies a linear Fuchsian differential
+equation (is D-finite).
+
+The full susceptibility, however, exhibits a fundamentally different analytic
+structure. Guttmann and Enting~\cite{ge} presented evidence of non-solvability
+in the anisotropic model, and Nickel~\cite{nickel,nickel2} discovered that the
+individual \(n\)-particle integrals accumulate singularities densely on the
+complex unit circle \(|s|=1\) in the temperature variable
+\(s=\sinh(2J\beta)\). Extensive series and differential-approximant studies
+by Boukraa et al.~\cite{boukraa} and Guttmann, Jensen, Maillard and
+Pantone~\cite{gjmp} led to two landmark conjectures: that \(|s|=1\) is an
+analytic natural boundary of the full bulk susceptibility, and that the
+susceptibility is not even differentially algebraic (satisfies no nonlinear
+algebraic differential equation over \(\C(s)\)). For the simplified
+one-dimensional diagonal susceptibility \(\chi_d\), Tracy and
+Widom~\cite{tw2013} proved the unit-circle natural boundary; for the full
+two-dimensional bulk model, Tracy and Widom~\cite{tw} established
+single-sector boundary smoothness away from Nickel singularities for each
+fixed even-particle integral, leaving open the central obstacle of summing
+infinitely many particle sectors without losing control of higher derivatives
+at a boundary point.
+
+Let \(J>0\) be the common nearest-neighbour exchange in the zero-field
+ferromagnet on \(\Z^2\), and let \(\chi_+(\beta)\) be the magnetic
+susceptibility per spin for \(0<\sinh(2J\beta)<1\), in units with magnetic
+moment one. Define
+\[
+ s=\sinh(2J\beta),\qquad X(s)=\chi_+(\beta)/\beta,\qquad
+ I=\{e^{\ii\theta}:0<\theta<\pi/2\}.
+\]
+A prime denotes differentiation in \(s\). We consider continuation from
+the physical real interval into the first-quadrant unit disk.
+
+\begin{theorem}\label{thm:main}
+For every \(r\ge0\), \(X,X',\ldots,X^{(r)}\) are algebraically independent
+over \(\C(s)\). The function \(\chi_+(\beta)\) is differentially
+transcendental over \(\C(\beta)\). The physical branch \(X\) has the
+unit circle as a natural boundary.
+\end{theorem}
+
+\paragraph{Hierarchy of differential complexity.}
+Theorem~\ref{thm:main} sharpens a three-level contrast across the Ising model
+and classical analysis. First, fixed-separation correlations
+\(\langle\sigma_{0,0}\sigma_{M,N}\rangle\) and every individual
+\(n\)-particle sector \(X_n(s)\) (as well as each fixed-sector diagonal
+integral) are D-finite~\cite{bostan}. Second, classical modular functions such
+as \(\theta_3(q)\) and \(E_2(q)\) possess the unit circle \(|q|=1\) as a
+natural boundary yet remain differentially algebraic (satisfying third-order
+algebraic differential equations), precisely because their singularities have
+fixed negative weight and destroy \(C^r\) boundary regularity on every open
+arc; cf.\ the classical lacunary obstructions of Lipshitz and
+Rubel~\cite{lr}. Third, whereas already the one-dimensional diagonal sum
+\(\chi_d\) acquires a unit-circle natural boundary~\cite{tw2013}, full
+two-dimensional lattice summation produces graded logarithmic singularities of
+increasing order \(h=(p^2-3)/2\) as the particle number \(p\) grows, leaving
+open \(C^r\)-smooth boundary arcs for every finite \(r\) while blocking
+analytic continuation across every arc. That graded-\(C^r\) structure rules
+out all nonlinear algebraic differential equations.
+
+\paragraph{Structure of the proof.}
+The argument is organized into four steps. First, in
+Section~\ref{sec:tail} (Proposition~\ref{prop:tail}), we work at fixed lattice
+separation \((M,N)\) before summing over sites: deforming all \(n\) angles
+along a single common contour centered at the stationary angle \(a(v)\)
+(\(v=M/N\)) produces uniform Gaussian decay in \((w-a)^2\). An on-shell
+bordered Cauchy--Pfaffian determinant identity bounds the \(O(n^2)\) pair
+factors via Hadamard's inequality for large \(n\), while keeping the squared
+Vandermonde numerators yields \((1+N)^{k-n^2/2}\) decay for intermediate
+\(n\), proving that the entire infinite tail \(\sum_{n\ge m}X_n\) extends to
+\(C^k\) on compact subarcs of \(I\) whenever \(m^2/2>k+2\).
+
+Second, in Section~\ref{sec:saddle} (Lemma~\ref{lem:finite} and
+Proposition~\ref{prop:saddle}), we evaluate the constrained-torus integral at
+a primitive odd prime root \(\zeta=e^{\ii\alpha}\in I\). A single
+closed-cycle homotopy on the boundaryless torus \(\mathbb{T}^{n-1}\) pushes
+all non-saddle configurations off the singular locus with zero boundary terms,
+showing that every lower odd sector \(n<p\) extends holomorphically across
+\(\zeta\) and isolating strictly the two physical equal-angle saddles in
+sector \(p\) (Appendix~\ref{app:tw} gives an independent contour-free proof of
+regularity following~\cite{tw}). Evaluating the Mehta--Hermite saddle integral
+yields an explicit nonzero logarithmic amplitude \(A_p\ne0\) at derivative
+order \(h+1=(p^2-1)/2\).
+
+Third, in Section~\ref{sec:ade}, choosing \(m=p+2\) ensures
+\(m^2/2>h+3\), so the logarithmic divergence of \(X_p\) survives cleanly in
+the full sum \(X\) while finite-order boundary continuity persists on smaller
+open arcs; a general graded-\(C^r\)-arc lemma (Lemma~\ref{lem:graded}) using
+Schwarz reflection on the separant and the holomorphic implicit function
+theorem then excludes every polynomial differential equation. Finally,
+Section~\ref{sec:circle} uses cyclotomic reduction modulo~\(2\) and lattice
+reflection symmetry to extend the singularity analysis across all four open
+quadrant arcs—including Nickel's lowest odd-sector singularity beyond \(s=1\)
+at order~\(3\) in the second quadrant—and establishes the exact parity
+dichotomy between even-order and odd-order roots of unity.
+
+Set \(b(s)=(1-s^4)^{1/4}/s\), with the fourth root positive on the
+physical interval. We use \(X=\sum_{n\ {\rm odd}}X_n\), where
+\(X_n=b(s)\sum_{(M,N)\in\Z^2}F_n(M,N)\). For \(N\ge0\), the reduced
+\(n\)-particle correlation at separation \((M,N)\) is
+\begin{align}
+ F_n(M,N)
+ &=\frac{1}{n!}\int_{[-\pi,\pi]^n}
+ \prod_{j=1}^n
+ \frac{e^{-N\gamma(w_j)+\ii Mw_j}}{\sinh\gamma(w_j)}
+ \frac{\dd w_j}{2\pi}
+ \prod_{j<l}H(w_j,w_l)^2,                                      \label{eq:site}\\
+ \cosh\gamma(z)&=s+s^{-1}-\cos z,\qquad
+ H(z,z')=\frac{\sin((z-z')/2)}{\sinh((\gamma(z)+\gamma(z'))/2)} .
+                                                                    \label{eq:gamma}
+\end{align}
+At physical \(s\) and real \(z\), choose \(\gamma>0\). These are the
+isotropic specializations of \cite[(3.17)--(3.19), (4.1)--(4.2)]{ongp},
+interchanging the names of the two axes. Simultaneous reflection of all
+angles gives the cosine in that source.
+
+Each sector inherits the lattice symmetries. For clarity, for \(M,N\ge0\)
+put \(x=e^{\ii w}\), \(y=e^{-\gamma(w)}\) and
+\(D(x,y)=s+s^{-1}-(x+x^{-1}+y+y^{-1})/2\).
+The two forms of \(H\) in \cite[(3.19)]{ongp} give
+\(H_{ij}^2=(x_i-x_j)(y_i-y_j)/[(1-x_ix_j)(1-y_iy_j)]\).
+At positive real \(s<1\), insert for each \(y\) the residue of
+\(1/(yD(x,y))\), equal to \(1/\sinh\gamma\). One can use the same
+circle of radius just under one for all \(x,y\): the interior root stays
+strictly inside it for \(x\) near the unit circle. The resulting integral
+is symmetric under interchanging \(x,M\) with \(y,N\), exactly as in
+\cite[Appendix A, (7)--(8)]{tw}. This residue step uses the pair products
+at any particle number. Reflection in either coordinate and interchange
+of axes reduce the estimates to \(N=\max(|M|,|N|)\ge |M|\).
+
+\section{A uniform estimate before summation over lattice sites}\label{sec:tail}
+
+\begin{proposition}\label{prop:tail}
+Let \(K\) be a compact subarc of \(I\). If \(m^2/2>k+2\), then
+\(\sum_{n\ge m,\ n\ {\rm odd}}X_n^{(j)}\) extends continuously from
+inside the disk to \(K\) for every \(0\le j\le k\).
+\end{proposition}
+
+\begin{proof}
+Write \(s+s^{-1}=C-\ii E\). Near \(K\) on the disk side, \(C\) lies in
+a compact subinterval of \((0,2)\) and \(E>0\). For \(N\ge1\) set
+\(v=M/N\in[-1,1]\). At \(E=0\) write \(\gamma=-\ii\phi\) in the
+band \(|w|<d=\arccos(C-1)\), where \(\cos\phi=C-\cos w\) and
+\(0<\phi<\pi\). Outside the band \(\gamma\) is positive real.
+Differentiation gives
+\[
+ \phi'=-\sin w/\sin\phi,\qquad
+ \phi''=-C(1-\cos w\cos\phi)/\sin^3\phi<0.
+\]
+Hence \(\phi'(a)+v=0\) has one solution. At \(v=\pm1\) it is
+\(a=\pm\arccos(C/2)\), separated uniformly from \(\pm d\).
+
+Choose a smooth even cutoff \(\psi\) equal to one on the band and slightly
+beyond it, and zero near \(\pm\pi\). It can be fixed on a neighborhood of
+each \(C\), with finitely many choices on \(K\). For a sufficiently small
+fixed \(\eta>0\), deform every angle along the same contour
+\[
+ z_t(w)=w+\ii t\eta(a-w)\psi(w),\qquad 0\le t\le1,\qquad z=z_1.
+\]
+We claim that, uniformly in \(|v|\le1\), \(s\) near \(K\), and \(w\),
+\begin{equation}
+ \Rea\big(\gamma(z(w))-\ii v z(w)\big)\ge c(w-a)^2 .           \label{eq:decay}
+\end{equation}
+In the closed interior band away from its endpoints, at \(E=0\) the left
+side is \(y(\phi'(w)+v)+O(y^2)\) with \(y=\eta(a-w)\).
+Strict concavity gives a lower bound \(c_0\eta(w-a)^2\) on its linear
+part. Increasing \(E\) preserves this bound after a reduction of the
+constant, since \(\partial_E\gamma=-\ii/\sinh\gamma\) has positive real
+part on that compact band and on its sufficiently small deformation.
+
+In windows of width \(\delta\) around the endpoints, for \(E,\eta<\delta\)
+we have
+\[
+ \Ima(C-\ii E-\cos z_t)=-E+\sin w\sinh(\Ima z_t)\le -E-c_1t\eta .
+\]
+The inside-disk branch has positive real and negative imaginary part.
+The local square root at \(\cosh\gamma=1\) gives
+\(|\gamma|=O(\sqrt\delta)\). Taking imaginary parts in \(\cosh\gamma\)
+then gives \(\Rea\gamma\ge c_2(E+t\eta)/\sqrt\delta\). The constants in
+these two inequalities may be chosen independently of sufficiently small
+\(\delta\), by the uniform separation of \(a\) from the endpoints.
+Choose \(\delta\) first so this dominates \(2\pi t\eta\), then choose
+\(\eta\) small. At \(t=1\) this gives \eqref{eq:decay} on the windows.
+On the remaining exterior \(\Rea\gamma\) stays strictly positive by
+compactness.
+
+For \(E>0\) the homotopy crosses no one-body branch point by the endpoint
+estimate. The other branch value \(-1\) is separated since \(C>0\). A
+pair pole would imply \(\cos z=\cos z'\), so \(z'=z\) or \(z'=-z\)
+modulo \(2\pi\). In the first case their lifts coincide. In the reflected
+case equality of the displacements requires \(2t\eta a\psi(w)=0\).
+For \(a=0\) the homotopy is reflection symmetric. For \(t=0\) or
+\(\psi(w)=0\) the two points have stayed on the real contour. Thus in
+each case the lifts agree, and a pair pole would require
+\(\sinh\gamma=0\). The same argument holds on the final contour at
+\(E=0\). By joint continuity and compactness on
+\(K\times[-1,1]_v\times[-\pi,\pi]^2\) (including as \(a(v)\to0\)), there exist
+a uniform denominator lower bound and a common temperature disk radius
+\(r_0>0\) such that, for every base point \(s_{\mathrm{base}}\in K\) and every
+lattice ratio \(v=M/N\in[-1,1]\), all one-body and pair denominators remain
+uniformly separated from zero on \(D(s_{\mathrm{base}},r_0)\). Here the
+contour chosen at \(s_{\mathrm{base}}\) is held fixed when taking holomorphic
+derivatives, so each individual site integral \(F_n(M,N;s)\) extends
+holomorphically to \(D(s_{\mathrm{base}},r_0)\) across~\(K\).
+
+A product of \(O(n^2)\) bounded pair factors need not yield a summable
+constant. For any even number of angles, the on-shell Cauchy--Pfaffian
+identity quoted in \cite[Appendix A, before (7)]{tw} gives
+\(\prod_{j<l}H(z_j,z_l)^2=\det(H(z_j,z_l))\) on the dispersion curve
+\(\cosh\gamma_j+\cos z_j=s+s^{-1}\) (not for independent \(z_j,\gamma_j\)).
+Analytic continuation in \((z_1,\ldots,z_n,s)\) along the dispersion lifts
+transports this identity to the lifted contours and across
+\(D(s_{\mathrm{base}},r_0)\).
+For odd \(n\), take \(z_0=\pi+\ii T\) in this even identity at real
+physical temperature. Its lift satisfies
+\(\cosh\gamma_0=s+s^{-1}+\cosh T\), whence \(\gamma_0=T+o(1)\).
+Then \(H(z_0,z_j)\to d_j=\exp((\ii z_j-\gamma_j)/2)\). Writing
+\(D=(d_1,\ldots,d_n)^{\mathsf T}\), continuation of the limiting
+meromorphic identity on the dispersion curve to the chosen lifts gives
+\[
+ \det\begin{pmatrix} (H(z_i,z_j))&-D\\D^{\mathsf T}&0\end{pmatrix}
+   =\prod_{i=1}^n d_i^2\prod_{i<j}H(z_i,z_j)^2.
+\]
+On the compact lifted family, \(d_j\) and \(1/d_j\) are bounded.
+Hadamard's inequality now bounds the amplitude,
+including the one-body weights and the contour Jacobians, by
+\(B^n(n+1)^{(n+1)/2}\) for a constant \(B\) independent of \(v\) and
+\(s_{\mathrm{base}}\). The same bound with a larger \(B\) holds across
+\(D(s_{\mathrm{base}},r_0)\), so Cauchy's integral formula on that disk bounds
+its \(k\)-th derivative by the same expression times a constant depending only
+on \(k\) and \(r_0\).
+
+At the base temperature, differentiations of the exponential cost at most
+\(C_k(1+nN)^k\) times its original modulus because each of the first \(k\)
+dispersion derivatives is uniformly bounded. Each angle integration
+using \eqref{eq:decay} contributes at most \(B(1+N)^{-1/2}\). Hence
+\begin{equation}
+ |\partial_s^k F_n(M,N)|\le
+ C_k\frac{B^n(n+1)^{(n+1)/2}}{n!}
+ (1+nN)^k(1+N)^{-n/2}.                                      \label{eq:many}
+\end{equation}
+For \(M=N=0\) use the contour for \(v=0\) with no phase.
+The square shell of radius \(N\) contains \(O(N+1)\) sites.
+For \(n>2k+4\) the shell sum is bounded by a constant times
+\((n+1)^k\), apart from the factorial factor in \eqref{eq:many}.
+Stirling's formula makes the remaining \(n\)-sum finite.
+
+For each of the finitely many smaller \(n\), retain every squared sine
+numerator. These are independent of temperature on the fixed contour,
+and
+\[
+ |\sin((z(w_i)-z(w_j))/2)|\le L(|w_i-a|+|w_j-a|).
+\]
+The remaining factors and their derivatives are bounded with constants
+depending on \(n,k\). The product has a homogeneous upper bound of
+degree \(n(n-1)\) in the distances to \(a\). Scaling by \(N^{-1/2}\)
+in the \(n\) Gaussian integrals gives
+\begin{equation}
+ |\partial_s^k F_n(M,N)|\le C_{n,k}(1+N)^{k-n^2/2}.             \label{eq:few}
+\end{equation}
+The shell sum converges for \(n^2/2>k+2\). Since each individual term
+\(F_n(M,N;s)\) extends holomorphically across~\(K\) on its fixed \(t=1\)
+contour, the uniform majorants~\eqref{eq:many} and~\eqref{eq:few} give
+uniform convergence—and hence continuous extension up to~\(K\)—for every
+derivative of order \(0\le j\le k\). Multiplying by \(b(s)\) preserves the derivative
+bounds. Inside the first-quadrant disk, on a compact set away from its
+boundary, the undeformed real-angle contour has \(\min\Rea\gamma>0\).
+There the same determinant bound and exponential site decay give normal
+convergence. The same holds near each point of the original real interval.
+Thus the sum has the prescribed physical germ and its termwise derivatives
+are the ones estimated above.
+\end{proof}
+
+\section{The first singular sector at a primitive prime root}\label{sec:saddle}
+
+Fix a primitive root \(\zeta=e^{\ii\alpha}\in I\) of prime order \(p\ge5\).
+Put \(c=\cos\alpha\), \(u=\sin\alpha\), \(d=\arccos(2c-1)\), and
+\(s=(1-\epsilon)\zeta\), \(\epsilon>0\). After summing over sites the
+angles in sector \(n\) obey \(\sum_i w_i=0\bmod 2\pi\), and the measure is
+\(\prod_{i<n}\dd w_i/(2\pi)\). Its integrand is
+\begin{equation}
+ \frac{b(s)}{n!}\,\prod_i\frac1{\sinh\gamma_i}
+ \prod_{i<j} H(w_i,w_j)^2
+ \coth\!\left(\frac12\sum_i\gamma_i\right),\qquad
+ \gamma_i=\gamma(w_i).
+ \label{eq:constrained}
+\end{equation}
+This is \cite[(1.9), (3.13)]{ongp}, and agrees with the preceding \(X_n\)
+on the physical interval and hence inside the quadrant.
+
+\begin{lemma}\label{lem:finite}
+At \(\zeta\) every odd sector \(n<p\) extends holomorphically. For \(n=p\)
+all singular contributions to \eqref{eq:constrained} come from the two
+configurations \(w_i=\alpha\) for all \(i\) and \(w_i=-\alpha\) for all \(i\).
+\end{lemma}
+
+\begin{proof}
+Sector one equals \((1-s^4)^{1/4}/(1-s)^2\).
+In the propagating interval \((-d,d)\), the physical value is
+\(\gamma=-\ii\phi\), \(\cos\phi=2c-\cos w\). At a regular stationary
+pole on the constrained torus all velocities
+\(V(w)=\sin w/\sin\phi\) must agree. Here
+\(V'(w)=2c(1-\cos w\cos\phi)/\sin^3\phi>0\). Thus the angles coincide,
+and a pole requires
+\begin{equation}
+ 2\cos\alpha=\cos(2\pi a/n)+\cos(2\pi b/n),\qquad a,b\in\Z.  \label{eq:nickel}
+\end{equation}
+
+We justify discarding all configurations outside the regular stationary poles
+by a single closed-cycle deformation on the constrained torus
+\(\mathbb{T}^{n-1}=\{w\in(\mathbb{R}/2\pi\mathbb{Z})^n:\sum_{j=1}^n w_j\equiv0\pmod{2\pi}\}\).
+Set \(q=\cos d=2c-1\in(-1,1)\) and
+\[
+ g(w)=\frac{\sqrt{1-q^2}\sin w}{1-q\cos w},\qquad
+ B_j(w)=\bar g(w)-g(w_j),\qquad
+ \bar g(w)=\frac1n\sum_{i=1}^n g(w_i).
+\]
+Then \(\sum_{j=1}^n B_j(w)\equiv0\), and
+\(g'(w)=\sqrt{1-q^2}(\cos w-q)/(1-q\cos w)^2\) is strictly positive on
+\((-d,d)\) and strictly negative on \(|w|>d\), so \(g\) attains its unique
+global maximum \(+1\) at \(w=d\) and unique global minimum \(-1\) at \(w=-d\)
+on \(\mathbb{R}/2\pi\mathbb{Z}\).
+
+First, neither all-equal endpoint \((\pm d,\ldots,\pm d)\) lies on
+\(\mathbb{T}^{n-1}\). Otherwise \(nd\in2\pi\mathbb{Z}\), so \(e^{\ii d}\)
+would be a root of unity and every Galois conjugate of
+\(2\cos d=2(\zeta+\zeta^{-1})-2\) would lie in \([-2,2]\); however, the
+automorphism \(\zeta\mapsto e^{\ii\pi(p-1)/p}\) sends \(2\cos d\) to
+\(-4\cos(\pi/p)-2<-2\) for prime \(p\ge5\). By compactness of
+\(\mathbb{T}^{n-1}\),
+\[
+ c_* := \min_{w\in\mathbb{T}^{n-1}}\min\big(1-\bar g(w),\,1+\bar g(w)\big)>0.
+\]
+
+We fix the deformation scales in a strict non-circular hierarchy:
+\begin{enumerate}
+\item \emph{Outer endpoint collar \(\lambda_0\).} Since \(\cos d=2c-1<c=\cos\alpha\),
+we have \(0<\alpha<d<\pi\). Choose \(\lambda_0\in(0,(d-\alpha)/4)\) so that
+on \(N_{\lambda_0}:=\{w:\operatorname{dist}(w,\{\pm d\})\le\lambda_0\}\) we
+have \(|1\mp g(w)|\le c_*/2\) near \(\pm d\) and \(|\sin w|\ge\frac12\sin d\).
+Then on all of \(\mathbb{T}^{n-1}\), every coordinate \(w_j\in N_{\lambda_0}\)
+obeys \(\sin(w_j)B_j(w)\le -c_1<0\) with \(c_1=\frac14 c_*\sin d\).
+Outside \(N_{\lambda_0}\), \(\cosh\gamma(w;\zeta)=2c-\cos w\) is uniformly
+separated from \(\pm1\); fix a compact complex neighborhood
+\(\mathcal{U}(\lambda_0)=\{(z,s):\operatorname{dist}(\Rea z,\{\pm d\})\ge\lambda_0,\ |\Ima z|\le\sigma_0,\ |s-\zeta|\le\sigma_0\}\)
+(\(\sigma_0>0\)) on which \(\cosh\gamma(z;s)\) avoids \(\pm1\) and set
+\[
+ M(\lambda_0):=\sup_{(z,s)\in\mathcal{U}(\lambda_0)}|\partial_z\gamma(z;s)|<\infty.
+\]
+
+\item \emph{Inner endpoint scale \(\lambda\in(0,\lambda_0)\).} For any
+\(w_j\in N_{\lambda_0}\) and any displacement \(z_j(t)=w_j+\ii t\delta B_j(w)\)
+(\(t\in[0,1]\)), writing \(s+s^{-1}=C-\ii E\) with \(E=2u\epsilon+O(\epsilon^2)\)
+gives
+\[
+ \Ima\big(C-\ii E-\cos z_j(t)\big)=-E+\sin w_j\sinh(t\delta B_j(w))\le -E-c_1 t\delta<0,
+\]
+using \(|\sinh x|\ge|x|\). Hence \(C-\ii E-\cos z_j(t)\) never hits \(\pm1\) (and for \(w_j\notin N_{\lambda_0}\)
+it stays uniformly separated from \(\pm1\) at small \(\delta,\epsilon\) since
+\(c>0\)). For \(w_j\in N_{\lambda_0}\) the value \(\cosh\gamma(z_j(t))\) has
+negative imaginary part whenever \(\epsilon+t\delta>0\), so it never meets
+\([-1,1]\) and \(\Rea\gamma\) never vanishes. Since \(\Rea\gamma>0\) at
+\(t=0\), \(\epsilon>0\), continuity in \((t,\epsilon)\) gives
+\(\Rea\gamma(z_j(t))>0\) for \emph{every} \(w_j\in N_{\lambda_0}\) whenever
+\(\epsilon+t\delta>0\). No such sign is claimed for coordinates outside
+\(N_{\lambda_0}\), and none is needed. Moreover,
+for \(w_j\in N_\lambda:=\{w:\operatorname{dist}(w,\{\pm d\})\le\lambda\}\),
+the square-root branch at \(\cosh\gamma=1\) yields
+\(|\gamma(z_j(t))|=O(\sqrt{\lambda+\epsilon+t\delta})\) and hence
+\[
+ \Rea\gamma(z_j(t))\ge \frac{c_2(\epsilon+t\delta)}{\sqrt{\lambda+\epsilon+t\delta}}
+\]
+with \(c_2>0\) depending only on \(\lambda_0\): indeed
+\(\sinh(\Rea\gamma)\ge|\Ima\cosh\gamma|/|\gamma|\). Fix \(\lambda\in(0,\lambda_0)\)
+small enough that \(c_2/\sqrt{3\lambda}\ge 3n M(\lambda_0)\). Below we always
+take \(2\delta\le\min(\lambda,\sigma_0)\) and \(\epsilon_0\le\min(\lambda,\sigma_0)\), so that
+\(\lambda+\epsilon+t\delta\le3\lambda\) and \((z_j(t),s)\in\mathcal{U}(\lambda_0)\)
+whenever \(w_j\notin N_{\lambda_0}\).
+
+\item \emph{Cutoff radii \(r_1<r_2\) and scalar cutoff \(\chi\).} Let
+\(\mathcal{S}\subset\mathbb{T}^{n-1}\) be the finite set of regular
+stationary poles (empty for \(n<p\), and \(\{w_+^*,w_-^*\}\) with
+\(w_\pm^*=(\pm\alpha,\ldots,\pm\alpha)\) for \(n=p\), as shown below).
+If \(\mathcal{S}=\emptyset\), set \(\chi\equiv1\) and \(r_1=r_2=0\).
+If \(\mathcal{S}=\{w_\pm^*\}\), choose \(r_2\in(0,(d-\alpha)/4)\) so that
+the balls \(B(w_\pm^*,r_2)\subset[-d+2\lambda_0,d-2\lambda_0]^n\) are disjoint
+from one another and from all other equal-angle points \(w^{(a)}=(2\pi a/n,\ldots,2\pi a/n)\),
+and satisfy the quadratic-dominance condition below; put \(r_1=r_2/2\) and fix
+a single scalar smooth radial cutoff \(\chi\in C^\infty(\mathbb{T}^{n-1},[0,1])\)
+equal to \(0\) on \(B(w_\pm^*,r_1)\) and \(1\) outside \(B(w_\pm^*,r_2)\).
+Since \(\chi\) is scalar, \(\tilde B_j(w):=\chi(w)B_j(w)\) satisfies
+\(\sum_{j=1}^n\tilde B_j(w)\equiv0\) identically, and \(\chi(w)=1\) whenever
+any coordinate lies in \(N_{\lambda_0}\).
+
+\item \emph{Non-pole equal-angle balls \(\rho\).} Around each non-pole
+equal-angle point \(w^{(a)}\in[-d+\lambda,d-\lambda]^n\setminus\mathcal{S}\),
+we have \(-n\phi(2\pi a/n)\notin2\pi\mathbb{Z}\); fix \(\rho>0\) small enough
+that the balls \(B(w^{(a)},\rho)\) are disjoint from \(B(w_\pm^*,r_2)\) and
+\(\operatorname{dist}(\Ima\sum_j\gamma(w_j;\zeta),2\pi\mathbb{Z})\ge 2\eta_a>0\)
+on \(B(w^{(a)},\rho)\).
+\end{enumerate}
+
+Define the closed-cycle homotopy
+\(\Phi_t(w):=w+\ii t\delta\chi(w)B(w)\) (\(0\le t\le1\)) inside
+\(\Sigma=\{z\in(\mathbb{C}/2\pi\mathbb{Z})^n:\sum_{j=1}^n z_j\equiv0\pmod{2\pi}\}\).
+For sufficiently small \(\delta,\epsilon_0>0\) (depending on the fixed constants
+above), we verify non-vanishing of all three denominator families along the
+entire homotopy \(t\in[0,1]\) for \(\epsilon\in(0,\epsilon_0]\), and at
+\(t=1,\epsilon=0\) on \(K_{\mathrm{out}}:=\mathbb{T}^{n-1}\setminus\bigcup_{w^*\in\mathcal{S}}B(w^*,r_1)\):
+
+\emph{(a) One-body denominators \(\sinh\gamma_j\).} By step 2,
+\(C-\ii E-\cos z_j(t)\) avoids \(\pm1\) on all of \([0,1]\times\mathbb{T}^{n-1}\)
+for \(\epsilon\in(0,\epsilon_0]\), and at \(t=1,\epsilon=0\) on
+\(K_{\mathrm{out}}\) (since \(\chi=1\) on \(N_{\lambda_0}\)). By monodromy
+on \([0,1]\), the physical lift \(\gamma(z_j(t;w);s)\) is single-valued,
+smooth, and \(2\pi\)-periodic on \([0,1]\times\mathbb{T}^{n-1}\).
+
+\emph{(b) Pair denominators \(\sinh((\gamma_i+\gamma_j)/2)\).} On \([-d,d]\),
+\(\phi(w)\) decreases strictly from \(\phi(0)=d<\pi\) to \(\phi(\pm d)=0\).
+For any pair \((w_i,w_j)\):
+(i) if both lie in \(N_{\lambda_0}\), then \(\Rea(\gamma_i+\gamma_j)>0\)
+whenever \(\epsilon+t\delta>0\);
+(ii) if at least one lies in \([-d+\lambda_0,d-\lambda_0]\), then at
+\(t=\epsilon=0\) we have \(\Ima(\gamma_i+\gamma_j)\in[-2d,-\phi(d-\lambda_0)]\subset(-2\pi,0)\),
+uniformly separated from \(2\pi\mathbb{Z}\) regardless of the sign of
+\(\Rea\gamma(z_i)\), which persists for small \(\delta,\epsilon\);
+(iii) if both lie in \(\{|w|\ge d+\lambda_0\}\), or (iv) one lies in
+\(N_{\lambda_0}\) and the other in \(\{|w|\ge d+\lambda_0\}\), then
+\(\Rea(\gamma_i+\gamma_j)\ge\gamma(d+\lambda_0)>0\) at \(t=\epsilon=0\),
+persisting for small \(\delta,\epsilon\).
+
+\emph{(c) Collective denominator \(\sinh(\frac12\sum_j\gamma_j)\).} Partition
+\(w\in\mathbb{T}^{n-1}\) into four exhaustive regimes:
+\begin{itemize}
+\item \emph{At least one \(w_j\in N_\lambda\):} Every coordinate in
+\(N_{\lambda_0}\) has \(\Rea\gamma_j>0\), the coordinate in \(N_\lambda\) has
+\(\Rea\gamma_j\ge c_2(\epsilon+t\delta)/\sqrt{\lambda+\epsilon+t\delta}\),
+and every coordinate outside \(N_{\lambda_0}\) has
+\(\Rea\gamma_j\ge-2M(\lambda_0)t\delta\) (since \(|B_j(w)|\le2\), the complex
+segment \(w_j+\ii\tau B_j(w)\) lies in \(\mathcal{U}(\lambda_0)\) for all
+\(\tau\in[0,t\delta]\), where \(|\partial_z\gamma|\le M(\lambda_0)\), and at
+\(\tau=0\) we have \(\Rea\gamma(w_j;s)\ge0\) for every real \(w_j\) and
+\(\epsilon\ge0\)).
+By step 2, \(\Rea\sum_j\gamma_j\ge n M(\lambda_0)t\delta+(c_2/\sqrt{3\lambda})\epsilon>0\)
+for all \(t\in[0,1]\) and \(\epsilon+t\delta>0\).
+\item \emph{No coordinate in \(N_\lambda\), at least one with \(|w_j|\ge d+\lambda\):}
+All coordinates have \(|\gamma'|\le M(\lambda)\) and
+\(\Rea\sum_j\gamma(w_j;\zeta)\ge\gamma(d+\lambda)>0\), so
+\(\Rea\sum_j\gamma(z_j(t))\ge\frac12\gamma(d+\lambda)>0\) for small \(\delta,\epsilon\).
+\item \emph{All coordinates in \([-d+\lambda,d-\lambda]\), outside \(B(w_\pm^*,r_2)\cup\bigcup_a B(w^{(a)},\rho)\):}
+Here \(\chi(w)=1\). Since \(\gamma(w;\zeta)=-\ii\phi(w)\) is purely imaginary
+on \((-d,d)\), the \(O(y^2)\) Taylor term in \(\gamma(w_j+\ii y_j;\zeta)\) is
+purely imaginary and
+\[
+ \Rea\sum_{j=1}^n\gamma(z_j(t))
+ = 2u\epsilon\sum_{j=1}^n\frac1{\sin\phi_j}
+ + t\delta\frac1n\sum_{i<j}(V_i-V_j)(g_i-g_j)
+ + O\big(\epsilon^2+\epsilon t\delta+(t\delta)^3\big).
+\]
+By compactness and strict monotonicity of \(V\) and \(g\) on \([-d+\lambda,d-\lambda]\),
+the covariance \(Q(w)=\frac1n\sum_{i<j}(V_i-V_j)(g_i-g_j)\ge q_0>0\), so
+\(\Rea\sum_j\gamma(z_j(t))\ge c_\epsilon\epsilon+\frac12 q_0 t\delta>0\) for small \(\delta,\epsilon\).
+On each non-pole ball \(B(w^{(a)},\rho)\), \(\Ima\sum_j\gamma_j\) stays
+separated from \(2\pi\mathbb{Z}\) by at least \(\eta_a>0\) for all \(t\in[0,1]\)
+and \(\epsilon\in[0,\epsilon_0]\).
+\item \emph{Inside \(B(w_\pm^*,r_2)\) (when \(n=p\)):} Put \(t_j=w_j\mp\alpha\)
+(\(\sum t_j=0\), \(r=\|t\|_2\)), \(\tau=t\delta\chi(w)\in[0,\delta]\), and
+\(\zeta_j=t_j+\ii\tau B_j(w)\). Then \(B_j(w)=-g'(\alpha)t_j+O(r^2)\) and
+\(\sum_j\zeta_j=0\), so both the \(O(r)\) and \(O(\epsilon r)\) terms in
+\(L:=\sum_j\gamma(z_j(t))+\ii p\alpha\) vanish identically. Since every
+real-axis derivative \(\partial_w^m\gamma(\pm\alpha;\zeta)\) is purely
+imaginary, Taylor expansion at \(w_\pm^*\) gives
+\begin{align*}
+ \Rea L &= 2p\epsilon + 2\frac{c}{u}g'(\alpha)\tau r^2 + O(\epsilon^2+\epsilon r^2+\tau r^3+\tau^3 r^3),\\
+ \Ima L &= \frac{c}{u}\big(1-\tau^2 g'(\alpha)^2\big)r^2 + O(r^3+\epsilon^2+\epsilon r^2).
+\end{align*}
+For small \(r_2,\delta,\epsilon_0\), we obtain \(\Rea L\ge p\epsilon+\frac{c}{u}g'(\alpha)\tau r^2\ge0\)
+on \(B(w_\pm^*,r_2)\) (strictly positive for \(\epsilon>0\)), and on the
+cutoff annulus \(r_1\le r\le r_2\) we have
+\(\Ima L\in[\frac{c}{2u}r_1^2,\frac{2c}{u}r_2^2]\subset(0,\pi)\) for all
+\(t\in[0,1]\) and \(\epsilon\in[0,\epsilon_0]\).
+\end{itemize}
+
+The map \(\Phi\) need not be injective, so we apply Stokes' theorem on the
+parameter space \([0,1]\times\mathbb{T}^{n-1}\), where (a) provides a
+single-valued lift of every \(\gamma_j\). The integrand depends on the lifts
+only through \(e^{-\gamma_j}\). Near each parameter point the pulled-back
+\((n-1)\)-form \(\Phi^*\omega_s\) is the pullback of a holomorphic form of top
+degree on \(\Sigma\), hence closed, for every \(\epsilon\in(0,\epsilon_0]\).
+Because \(\mathbb{T}^{n-1}\) is closed (\(\partial\mathbb{T}^{n-1}=\emptyset\)),
+Stokes' theorem yields
+\(\int_{\mathbb{T}^{n-1}}\omega_s=\int_{\mathbb{T}^{n-1}}\Phi_1^*\omega_s\)
+with zero boundary terms. Since \(\Phi_1=\mathrm{id}\) on \(B(w_\pm^*,r_1)\),
+we split \(\Phi_1(\mathbb{T}^{n-1})=B(w_+^*,r_1)\cup B(w_-^*,r_1)\cup\Phi_1(K_{\mathrm{out}})\)
+(equivalently, apply a smooth partition of unity on \(\Phi_1(\mathbb{T}^{n-1})\)
+supported in \(B(w_\pm^*,r_1)\) and \(K_{\mathrm{out}}\)). On the fixed
+compact chain \(\Phi_1(K_{\mathrm{out}})\), every denominator is uniformly
+bounded away from zero at \(s=\zeta\). The chain does not depend on
+\(\epsilon\). By compactness there is a disk \(\mathcal D\) around \(\zeta\)
+such that \(\cosh\gamma\) avoids \(\pm1\) and all denominators stay nonzero on
+\(\Phi_1(K_{\mathrm{out}})\times\overline{\mathcal D}\); since \(\mathcal D\) is
+simply connected, the lifts continue uniquely and analytically in \(s\) there.
+So the integral over \(\Phi_1(K_{\mathrm{out}})\) is holomorphic on
+\(\mathcal D\). It agrees with the corresponding part of \(X_n\) on the radius
+\(s=(1-\epsilon)\zeta\), hence on \(\mathcal D\cap\{|s|<1\}\) by the identity
+theorem.
+
+It remains to determine \(\mathcal{S}\). For \(n<p\), the two sides of
+\eqref{eq:nickel} belong to \(\Q(\zeta_p)\) and \(\Q(\zeta_n)\), whose
+intersection is \(\Q\) because \(\gcd(n,p)=1\), whereas
+\([\Q(\cos\alpha):\Q]=(p-1)/2>1\); thus \(\mathcal{S}=\emptyset\) and \(X_n\)
+is holomorphic at \(\zeta\). For \(n=p\), write \(\alpha=2\pi j/p\)
+(\(1\le j<p/4\)). Twice \eqref{eq:nickel} gives a polynomial relation of
+degree at most \(p-1\) in \(\omega=e^{2\pi\ii/p}\) that vanishes at \(1\);
+divisibility by \(\Phi_p(x)=1+x+\cdots+x^{p-1}\) forces it to vanish
+identically, giving the multiset equality
+\(\{j,j,-j,-j\}=\{a,-a,b,-b\}\) in \(\Z/p\Z\). Algebraically, this yields the
+four pairs \((x_0,y_0)=(e^{\ii w_0},e^{-\gamma_0})\in\{\zeta,\zeta^{-1}\}^2\).
+However, inside the disk \(s=(1-\epsilon)\zeta\) (\(\epsilon>0\)), the
+physical root \(y=\rho e^{\ii\theta}\) satisfies \(0<\rho<1\) and
+\(\Ima(y+y^{-1})=(\rho-\rho^{-1})\sin\theta=-2E<0\), forcing \(\sin\theta>0\)
+(\(\Ima y>0\)). Because \(\Ima\zeta=\sin\alpha>0\) while
+\(\Ima\zeta^{-1}<0\), the two pairs with \(y_0=\zeta^{-1}\) are limits of
+the other root, of modulus greater than one, leaving strictly the two physical saddles
+\(w_i=\alpha\) for all \(i\) and \(w_i=-\alpha\) for all \(i\).
+\end{proof}
+
+Appendix~\ref{app:tw} gives a second, independent proof of the regularity
+statements of Lemma~\ref{lem:finite}, by the method of \cite{tw} and without
+contour deformation. It yields smoothness up to the circle, which is what
+the following sections use, and it applies verbatim on the second-quadrant
+arc.
+
+\begin{proposition}\label{prop:saddle}
+Write \(h=(p^2-3)/2\). The physical boundary limit is
+\begin{align}
+ \lim_{\epsilon\downarrow0}\frac{\epsilon}{h!}
+ \frac{\mathrm d^{h+1}}{\mathrm d\epsilon^{h+1}}
+ X_p((1-\epsilon)\zeta)&=A_p, \label{eq:limit}\\
+ A_p&=-2b(\zeta)\frac{(p\ii u)^h}{(2u^2c)^{h+1}}
+ \frac{\prod_{j=1}^{p-1}(j!/2^j)}
+      {\sqrt{p}\,\pi^{(p-1)/2}\,h!}\ne0 . \label{eq:amp}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+In either saddle ball put \(t_i=w_i\mp\alpha\),
+\(\sum t_i=0\), \(r^2=\sum t_i^2\), and \(D=\ii c/u\).
+At the common angle on the physical sheet \(\gamma=-\ii\alpha\).
+Subtract the saddle value of the sum of phases to obtain
+\[
+ L=\sum_i\gamma_i+\ii p\alpha
+    =2p\epsilon+D r^2+O(\epsilon^2+\epsilon r+r^3).
+\]
+Indeed \(\partial_\epsilon\gamma=2\), the linear angular term sums
+to zero, and the angular quadratic coefficient is \(\ii V'(\pm\alpha)/2=D\).
+The coth has pole \(2/L\). For \(\Delta(t)=\prod_{i<j}(t_i-t_j)\),
+the one-body and pair factors equal \(\Delta(t)^2\) times an analytic
+unit with value \((-\ii u)^{-p}(-2\ii u)^{-p(p-1)}\) at the saddle.
+
+The measure in the first \(p-1\) independent angles is the Euclidean
+hyperplane measure divided by \(\sqrt p\). If
+\(V_p=\int_{\|t\|=1,\ \sum t_i=0}\Delta(t)^2\dd\sigma\), then
+\[
+ V_p=\frac{(2\pi)^{(p-1)/2}\prod_{j=1}^p j!}{2^h h!}.
+\]
+Integrating \(\Delta^2 e^{-\|t\|^2/2}\) in \(\mathbb R^p\) using two
+Vandermonde determinants in monic Hermite polynomials gives
+\((2\pi)^{p/2}\prod_{j=1}^p j!\) by orthogonality. Divide out the
+Gaussian center coordinate and the radial integral \(2^h h!\).
+
+Polynomial division in \(r^2\) gives
+\[
+ [\epsilon^h\log\epsilon]\int_0^\lambda
+ \frac{r^{2h+1}}{2p\epsilon+Dr^2}\dd r
+   =-\frac{(-2p)^h}{2D^{h+1}} .
+\]
+For the derivative limit, \(|L|\gtrsim
+\epsilon+r^2\) by the positive real radial term and purely imaginary
+quadratic part. After \(h+1\) derivatives the term with denominator
+\(L^{h+2}\) has a bounded analytic numerator times \(\Delta^2\).
+After multiplication by \(\epsilon\) and scaling \(r=\sqrt\epsilon\,y\)
+its absolute radial density is bounded by a constant times
+\(y^{2h+1}(1+y^2)^{-h-2}\). The scaled integrand converges to that of
+the quadratic model. Terms with lower denominator powers grow at most
+logarithmically before multiplication by \(\epsilon\). Dominated convergence
+therefore gives the quadratic-model coefficient. Multiply by the two
+saddle points, the residue \(2\), \(b(\zeta)/p!\), the measure factor
+\((2\pi)^{1-p}/\sqrt p\), \(V_p\), and the analytic unit above.
+Simplification gives \eqref{eq:amp}. At \(\alpha=2\pi/5\) it yields
+\(A_5=17.1139207538+10.4874241261\,\ii\).
+\end{proof}
+
+\section{From the logarithm to a nonlinear obstruction}\label{sec:ade}
+
+We first record the general boundary-regularity mechanism that turns graded
+boundary singularities into nonlinear differential transcendence.
+
+\begin{lemma}[Graded \(C^r\)-arc obstruction]\label{lem:graded}
+Let \(F\) be holomorphic on the open unit disk \(\mathbb{D}\) and let \(J\) be
+an open arc of \(\partial\mathbb{D}\). Suppose that:
+\begin{enumerate}
+\item \(F\) has no analytic continuation across any open subarc of \(J\); and
+\item for every integer \(r\ge0\), there exists a nonempty open subarc
+\(J_r\subset J\) on which \(F,F',\ldots,F^{(r)}\) extend continuously from
+\(\mathbb{D}\).
+\end{enumerate}
+Then \(F\) is differentially transcendental over \(\C(s)\).
+\end{lemma}
+
+\begin{proof}
+Suppose a nonzero polynomial differential relation
+\(P(s,F,\ldots,F^{(r)})=0\) holds after clearing denominators. Choose least
+order \(r\), then least positive degree in \(Y_r\). By characteristic zero and
+minimality the evaluated separant \(S=P_{Y_r}(s,F,\ldots,F^{(r)})\) is
+holomorphic on \(\mathbb{D}\) and is not identically zero. On the open arc
+\(J_r\) supplied by~(2), \(S\) is continuous. If its boundary values vanished
+on an open subarc of \(J_r\), Schwarz reflection after straightening the
+circle would continue \(S\) across that arc, and the identity theorem would
+force \(S\equiv0\) on \(\mathbb{D}\). Choose a boundary point \(\xi\in J_r\)
+with \(S(\xi)\ne0\). By continuity \(P=0\) on the boundary jet at \(\xi\), so
+the holomorphic implicit function theorem solves locally for \(Y_r\) as a
+holomorphic function of \((s,Y_0,\ldots,Y_{r-1})\). For \(r=0\) this already
+continues \(F\) holomorphically across \(\xi\). Otherwise solve the resulting
+analytic first-order system for the jet \((Y_0,\ldots,Y_{r-1})\), using the
+continuous boundary jet at \(\xi\) as initial data. On a short inward radius
+ending at \(\xi\), the original jet satisfies the same integral equation up to
+its endpoint by continuity. Local uniqueness (Picard--Lindel\"of) and the
+identity theorem identify \(F\) with this analytic solution, continuing \(F\)
+holomorphically across an open neighborhood of \(\xi\) and contradicting~(1).
+\end{proof}
+
+We now verify hypotheses~(1) and~(2) of Lemma~\ref{lem:graded} for \(X\) on
+the first-quadrant arc \(I\). For each prime \(p\ge5\) take \(m=p+2\),
+\(k=h+1\) in Proposition~\ref{prop:tail}. The strict inequality \(m^2/2>k+2\)
+holds. The entire tail has a bounded derivative of order \(h+1\);
+Lemma~\ref{lem:finite} gives the same for the lower sectors.
+Consequently \eqref{eq:limit} holds with \(X\) in place of \(X_p\).
+In particular \(X\) is singular at \(\zeta\). Such points are dense in
+\(I\), by approximating any angle there by \(2\pi j/p\) for increasing
+primes \(p\), establishing~(1).
+
+For every fixed \(r\) there is a nonempty subarc \(J_r\subset I\) on which
+\(X,\ldots,X^{(r)}\) have continuous boundary values. Indeed choose \(m\)
+large enough to apply Proposition~\ref{prop:tail} through order \(r\).
+For the finitely many smaller sectors avoid all values in \eqref{eq:nickel}
+by shrinking the arc. The deformation in Lemma~\ref{lem:finite} then
+has no stationary pole to retain. Its endpoint obstruction would require
+all angles equal to \(w=\pm d\) with \(nw\in2\pi\Z\); this satisfies
+\eqref{eq:nickel} with \(b=0\), also excluded. Thus the remaining fixed
+sectors are holomorphic across the subarc. Sector one is explicit.
+Alternatively, the rational-diagonal theorem of Bostan et al.\
+\cite{bostan} gives D-finiteness of each reduced sector in
+\(w=s/(2(1+s^2))\). Rational substitution and the algebraic physical
+prefactor preserve D-finiteness, so only finitely many possible singular
+points of those sectors need be avoided. This establishes~(2), so
+Lemma~\ref{lem:graded} proves that \(X\) is differentially transcendental over
+\(\C(s)\).
+
+Finally \(\beta(s)=\operatorname{arsinh}(s)/(2J)\) has nonzero algebraic
+derivative on the physical interval. An algebraic differential equation
+for \(\chi_+(\beta)\) would imply one for
+\(\chi_+(\beta(s))/\beta(s)\), by closure of differentially algebraic
+germs under composition and division. This proves Theorem~\ref{thm:main}.
+
+\section{Orders of roots and the rest of the circle}\label{sec:circle}
+
+Let \(\zeta\in I\) be a root of unity of multiplicative order \(m_0\), and let
+\(x,y\) be \(n\)-th roots of unity with \(n\) odd. The stationary equation is
+\[
+  2(\zeta+\zeta^{-1})=x+x^{-1}+y+y^{-1}
+                    =(x+y)(xy+1)/(xy).
+\]
+Reduce at a prime above 2 in the common cyclotomic ring of integers.
+Then \(x=y\) or \(xy=1\) in the residue field. Reduction is injective
+on the \(n\)-th roots: a nonidentity quotient \(v\) reducing to one
+would give \(0=1+v+\cdots+v^{n-1}\equiv1\). Thus \(x=y^{\pm1}\) in
+characteristic zero and the original equation gives
+\(\zeta=x^{\pm1}\). Conversely these configurations are resonant.
+In particular a configuration with all angles at the same endpoint
+would need \(y=1\) and hence \(\zeta=1\). The deformation of
+Lemma~\ref{lem:finite} now applies at every such \(\zeta\).
+
+If \(m_0\) is odd, only \(m_0,3m_0,5m_0,\ldots\) are resonant odd sectors,
+and only the two equal-angle saddles contribute in each. Put
+\(h=(m_0^2-3)/2\), and use \(p=m_0\) in~\eqref{eq:amp}. The tail starting
+at \(m=m_0+2\) has a bounded derivative of order \(h+1\). Consequently
+\(\epsilon\,\partial_\epsilon^{h+1}X((1-\epsilon)\zeta)\to h!A_{m_0}\).
+Integration gives \(\partial_\epsilon^h X/\log\epsilon\to h!A_{m_0}\);
+all lower radial derivatives have finite limits. After removing sector
+\(m_0\), the next resonance is \(3m_0\). The intervening finite sectors
+are holomorphic and the tail starting at \(3m_0\) has continuous
+derivatives through order \(((3m_0)^2-5)/2\). In particular, at \(m_0=5\), \(X-X_5\) extends to \(C^{110}\) on a closed
+boundary arc containing \(\zeta_5\), so \(X((1-\epsilon)\zeta_5)\) agrees
+with \(X_5((1-\epsilon)\zeta_5)\) modulo a degree-\(110\) polynomial in
+\(\epsilon\) plus \(o(\epsilon^{110})\); every logarithmic term
+\(\epsilon^j\log\epsilon\) with \(11\le j\le 110\) arises solely from
+sector five. Sector five itself has a convergent local power-log expansion:
+in each saddle ball, \(t=0\) remains a nondegenerate critical point of
+\(L(t;\epsilon)\) for all small \(\epsilon\), so the parameter-dependent
+holomorphic Morse lemma reduces \(L(t;\epsilon)\) to
+\(L_0(\epsilon)+D\sum_{a=1}^{m_0-1}y_a^2\). Shifting the resulting
+\(O(\epsilon)\)-deformed real ball back to a fixed real ball \(\|y\|\le r_1'\)
+by Stokes' theorem crosses no pole (as \(\Rea L_0(\epsilon)\approx 2m_0\epsilon\)
+dominates \(\Rea(D\sum y_a^2)=O(\epsilon\|y\|^2)\)), with the boundary collar
+contributing only a holomorphic function of \(\epsilon\). The angular average
+of the analytic numerator expands as a convergent series in \(\|y\|^2\), and
+integrating term by term yields an analytic function plus an analytic multiple
+of \(\log L_0(\epsilon)\).
+
+If \(m_0\) is even, every fixed odd sector is holomorphic there. Given
+a derivative order \(r\), bound the infinite tail on a compact arc
+using Proposition~\ref{prop:tail} and intersect neighborhoods of
+holomorphy for the finitely many smaller sectors. All derivatives
+through \(r\) extend continuously on the resulting arc. The
+neighborhood may shrink as \(r\) increases.
+
+To finish the natural-boundary assertion, let \(y_s(w)=e^{-\gamma_s(w)}\)
+on the physical sheet. For real \(w\) and \(0<|s|<1\) the equation
+\(y+y^{-1}=2(s+s^{-1}-\cos w)\) has exactly one root of modulus less
+than one. A unit root would require \(s+s^{-1}\in[-2,2]\).
+On interior compact sets away from zero, the root stays uniformly
+inside the unit disk and away from zero. The determinant estimate
+before taking divided differences therefore gives local normal
+convergence in both particle number and site distance. Near zero the
+high-temperature expansion supplies the physical germ.
+Replacing \((s,w)\) by \((-s,w+\pi)\) sends \(y\) to \(-y\).
+In the fixed-site integral \(2y/(1-y^2)\) changes sign, the squared
+pair factor is invariant and \(b(-s)=-b(s)\).
+Thus for odd \(n\),
+\[
+ (bF_n)(-s;M,N)=(-1)^{M+N}(bF_n)(s;M,N).
+\]
+The absolute site bounds transfer before summation. Real Taylor
+coefficients give the lower two quadrants by conjugation.
+
+At an upper-left root of unity \(\zeta=e^{\ii\alpha}\) (\(\pi/2<\alpha<\pi\))
+of order \(m_0\), replace \(w\) by \(u+\pi\) and \(\gamma\) by \(\eta-\ii\pi\).
+The new dispersion is \(\cosh\eta=-(s+s^{-1})-\cos u\) with the
+opposite imaginary shore and the limiting lift \(+\ii\phi\) in
+the band. The angle constraint and the pole condition become
+\(\sum u_j=-n\pi\bmod 2\pi\) and
+\(\sum\eta_j=\ii n\pi\bmod 2\pi\ii\).
+Use the negative of the displacement field in Lemma~\ref{lem:finite}
+in the \(u\) coordinates. The velocity covariance remains positive.
+At a band endpoint the imaginary displacement now has positive sign in
+the new dispersion, giving the same positive real-part bound as before.
+Returning to the original coordinates restores~\eqref{eq:nickel} at
+each interior stationary pole, so the exact same modulo-\(2\) cyclotomic
+argument applies verbatim in the second quadrant: for odd \(n\), any resonant
+\(n\)-th roots \(x,y\) satisfy \(x=y^{\pm1}\) and \(\zeta=x^{\pm1}\).
+In particular, an all-equal band endpoint at \(d'=\arccos(-2\cos\alpha-1)\)
+corresponds to \(u_j=\pm d'\) (\(\eta_j=0\), i.e.\ \(y=-1\)), so
+\(w_j=u_j+\pi\) satisfies \(x^n=1\) and \(y=-1\) with
+\(2(\zeta+\zeta^{-1})=x+x^{-1}-2\); reducing modulo~\(2\) yields
+\((x-1)^2\equiv0\), and injectivity on odd-order roots forces \(x=1\),
+\(2(\zeta+\zeta^{-1})=0\), and hence the excluded axial point \(\zeta=\ii\).
+Thus the full odd-order versus even-order parity dichotomy holds across all
+four open quadrant arcs, and explicitly covers Nickel's lowest odd-sector
+singularity beyond \(s=1\): order \(m_0=3\) (\(\zeta=e^{2\pi\ii/3}\) in the
+second quadrant, where \(h=(3^2-3)/2=3\), \(X-X_3\) extends to \(C^{38}\) on a
+closed boundary arc around \(\zeta_3\), and~\eqref{eq:amp} yields
+\(A_3=0.7725483531-0.5927972008\,\ii\ne0\)).
+For any odd order \(m_0\ge3\) on the second-quadrant arc, the quadratic
+coefficient \(D=\ii c/u=\ii\cot\alpha\) has negative imaginary part
+(since \(c=\cos\alpha<0<u=\sin\alpha\)), while
+\(\partial_\epsilon\gamma(\pm\alpha;\zeta)=+2\) and the physical-sheet
+selection \(\Ima y>0\) still leaves strictly the two saddles \(w_j=\pm\alpha\)
+(\(y_0=\zeta\)). Since \(D\in\C\setminus(-\infty,0]\) and \(h+1=(m_0^2-1)/2\)
+is a positive integer, the radial integral
+\(\int_0^\infty y^{2h+1}(2m_0+Dy^2)^{-h-2}\dd y=(4m_0(h+1)D^{h+1})^{-1}\)
+continues analytically without branch cut to \(\Ima D<0\), and \(1-s^4\) stays
+in \(\Rea z>0\) on \(|s|<1\), so \eqref{eq:amp} holds verbatim on the
+second-quadrant arc with \(A_{m_0}\ne0\) (for example, at the primitive fifth root
+\(\zeta=e^{4\pi\ii/5}\), \(A_5=0.0738772997-0.0864992044\,\ii\ne0\), whereas
+\(e^{3\pi\ii/5}\) has even order \(10\) and every odd sector is holomorphic
+there). Note also that differential transcendence in Theorem~\ref{thm:main}
+uses only the first-quadrant arc \(I\).
+The higher odd tail is bounded at that derivative order by the
+fixed-site reflection. Prime roots are dense on the resulting four
+open quadrants. An extension through an axial point would also extend
+through its neighboring prime roots. This proves the full-circle
+assertion.
+
+\paragraph{Scope of the estimates.}
+Proposition~\ref{prop:tail} also bounds the even-sector tail in the
+low-temperature disk variable. Applying it to the low-temperature
+susceptibility would require a separate calculation of the leading
+singularity of an even sector. The theorem here uses the
+high-temperature odd-sector expansion.
+
+\paragraph{Acknowledgments.}
+Google Gemini and OpenAI Codex provided substantial assistance with the
+research, calculations and drafting. All mathematical proofs, estimates, and
+numerical verifications were checked in full by the author, who takes sole
+responsibility for the manuscript.
+
+\appendix
+\input{appendix_tw}
+
+\begin{thebibliography}{14}
+\bibitem{bostan}
+A.~Bostan, S.~Boukraa, G.~Christol, S.~Hassani and J.-M. Maillard,
+Ising \(n\)-fold integrals as diagonals of rational functions and
+integrality of series expansions, \emph{J. Phys. A} \textbf{46} (2013),
+185202. \href{https://arxiv.org/abs/1211.6645}{arXiv:1211.6645}.
+\bibitem{boukraa}
+S.~Boukraa, A.~J. Guttmann, S.~Hassani, I.~Jensen, J.-M. Maillard,
+B.~Nickel and N.~Zenine, Experimental mathematics on the magnetic
+susceptibility of the square lattice Ising model,
+\emph{J. Phys. A} \textbf{41} (2008), 455202.
+\href{https://arxiv.org/abs/0808.0763}{arXiv:0808.0763}.
+\bibitem{ge}
+A.~J. Guttmann and I.~G. Enting,
+Solvability of some statistical mechanical systems,
+\emph{Phys. Rev. Lett.} \textbf{76} (1996), 344--347.
+\href{https://doi.org/10.1103/PhysRevLett.76.344}{doi:10.1103/PhysRevLett.76.344}.
+\bibitem{gjmp}
+A.~J. Guttmann, I.~Jensen, J.-M. Maillard and J.~Pantone,
+Is the full susceptibility of the square-lattice Ising model a
+differentially algebraic function?,
+\emph{J. Phys. A} \textbf{49} (2016), 504002.
+\href{https://arxiv.org/abs/1607.04168}{arXiv:1607.04168}.
+\bibitem{lr}
+L.~Lipshitz and L.~A. Rubel,
+A gap theorem for power series solutions of algebraic differential equations,
+\emph{Amer. J. Math.} \textbf{108} (1986), 1193--1213.
+\href{https://doi.org/10.2307/2374600}{doi:10.2307/2374600}.
+\bibitem{nickel}
+B.~Nickel, On the singularity structure of the 2D Ising model
+susceptibility, \emph{J. Phys. A} \textbf{32} (1999), 3889--3906.
+\href{https://doi.org/10.1088/0305-4470/32/21/303}{doi:10.1088/0305-4470/32/21/303}.
+\bibitem{nickel2}
+B.~Nickel, Addendum to \emph{On the singularity structure of the 2D Ising
+model susceptibility}, \emph{J. Phys. A} \textbf{33} (2000), 1693--1711.
+\href{https://doi.org/10.1088/0305-4470/33/8/313}{doi:10.1088/0305-4470/33/8/313}.
+\bibitem{ongp}
+W.~P. Orrick, B.~Nickel, A.~J. Guttmann and J.~H.~H. Perk,
+The susceptibility of the square lattice Ising model: New developments,
+\emph{J. Stat. Phys.} \textbf{102} (2001), 795--841.
+\href{https://arxiv.org/abs/cond-mat/0103074}{arXiv:cond-mat/0103074}.
+\bibitem{onsager}
+L.~Onsager, Crystal statistics. I. A two-dimensional model with an
+order-disorder transition, \emph{Phys. Rev.} \textbf{65} (1944), 117--149.
+\href{https://doi.org/10.1103/PhysRev.65.117}{doi:10.1103/PhysRev.65.117}.
+\bibitem{tw2013}
+C.~A. Tracy and H.~Widom, On the diagonal susceptibility of the Ising model,
+\emph{J. Math. Phys.} \textbf{54} (2013), 123302.
+\href{https://arxiv.org/abs/1307.5913}{arXiv:1307.5913}.
+\bibitem{tw}
+C.~A. Tracy and H.~Widom, On the singularities in the susceptibility
+expansion for the two-dimensional Ising model,
+\emph{J. Stat. Phys.} \textbf{156} (2014), 1125--1135.
+\href{https://arxiv.org/abs/1403.3966}{arXiv:1403.3966}.
+\bibitem{wmtb}
+T.~T. Wu, B.~M. McCoy, C.~A. Tracy and E.~Barouch,
+Spin-spin correlation functions for the two-dimensional Ising model:
+Exact theory in the scaling region,
+\emph{Phys. Rev. B} \textbf{13} (1976), 316--374.
+\href{https://doi.org/10.1103/PhysRevB.13.316}{doi:10.1103/PhysRevB.13.316}.
+\bibitem{yang}
+C.~N. Yang, The spontaneous magnetization of a two-dimensional Ising model,
+\emph{Phys. Rev.} \textbf{85} (1952), 808--816.
+\href{https://doi.org/10.1103/PhysRev.85.808}{doi:10.1103/PhysRev.85.808}.
+\end{thebibliography}
+\end{document}
